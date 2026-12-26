@@ -8,10 +8,6 @@
 const KARTY = { zadania: 'Zadania', zespol: 'Zespół', etapy: 'Etapy', ustawienia: 'Ustawienia', dziennik: 'Dziennik', historia: 'Historia' };
 const STATUSY = ['Backlog', 'Do zrobienia', 'W toku', 'Do sprawdzenia', 'Gotowe'];
 const PRIORYTETY = ['Wysoki', 'Średni', 'Niski'];
-const SKROTY = {
-  'Moduły kół': 'MK', 'Gniazda i złącza': 'GN', 'Zawieszenie': 'ZW', 'Kadłub': 'KD', 'Zasilanie i elektronika': 'EL',
-  'Maszt i czujniki': 'MC', 'Manipulator': 'MN', 'Oprogramowanie': 'OP', 'Próby': 'PR', 'Organizacja': 'OR'
-};
 const POLA = {
   nazwa: 'Zadanie', status: 'Status', priorytet: 'Priorytet', wykonawca: 'Wykonawca', termin: 'Termin', podsystem: 'Podsystem',
   etap: 'Etap', punkty: 'Punkty', poprzedniki: 'Poprzedniki', opis: 'Opis', kryterium: 'Kryterium odbioru',
@@ -112,6 +108,14 @@ function link_(formula, wartosc) {
   return /^https?:\/\//.test(String(wartosc)) ? { url: String(wartosc), nazwa: String(wartosc) } : null;
 }
 
+/** Podsystemy i skróty identyfikatorów z karty Ustawienia (kolumny Podsystemy i Skrót). */
+function skroty_() {
+  const w = arkusz_(KARTY.ustawienia).getDataRange().getValues(), nagl = w[0].map(String), p = nagl.indexOf('Podsystemy'), k = nagl.indexOf('Skrót'), o = {};
+  if (p < 0 || k < 0) throw new Error('Brak kolumn Podsystemy i Skrót w karcie Ustawienia');
+  w.slice(1).forEach(r => { if (r[p] !== '' && r[k] !== '') o[String(r[p])] = String(r[k]); });
+  return o;
+}
+
 function zadanie_(w, nagl) {
   const z = {
     id: String(w['ID']), nazwa: String(w['Zadanie']), status: STATUSY.indexOf(w['Status']) < 0 ? 'Backlog' : w['Status'],
@@ -140,7 +144,7 @@ function dane_(publiczne) {
   const zadania = t.wiersze.map(w => zadanie_(w, t.nagl));
   const etapy = tabela_(KARTY.etapy).wiersze.map(w => ({ id: String(w['Etap']), nazwa: String(w['Nazwa']), termin: data_(w['Planowany termin']) }));
   const historia = tabela_(KARTY.historia).wiersze.map(w => ({ data: data_(w['Data']), wszystkie: Number(w['Punkty: wszystkie']) || 0, gotowe: Number(w['Punkty: gotowe']) || 0 }));
-  const wynik = { ok: true, czas: new Date().toISOString(), podsystemy: Object.keys(SKROTY), etapy: etapy, historia: historia };
+  const wynik = { ok: true, czas: new Date().toISOString(), podsystemy: Object.keys(skroty_()), etapy: etapy, historia: historia };
   if (publiczne) {
     wynik.ustawienia = { dataZawodow: u.dataZawodow, komunikat: u.komunikat };
     wynik.zadania = zadania.map(z => ({ id: z.id, nazwa: z.nazwa, status: z.status, podsystem: z.podsystem, etap: z.etap, punkty: z.punkty, kolejnosc: z.kolejnosc, zakonczono: z.zakonczono }));
@@ -170,7 +174,7 @@ function wartosc_(pole, v, kontekst) {
   switch (pole) {
     case 'status': return zListy_(v, STATUSY, 'status');
     case 'priorytet': return zListy_(v, PRIORYTETY, 'priorytet');
-    case 'podsystem': return zListy_(v, Object.keys(SKROTY), 'podsystem');
+    case 'podsystem': return zListy_(v, Object.keys(kontekst.skroty), 'podsystem');
     case 'etap': return zListy_(v, kontekst.etapy, 'etap');
     case 'wykonawca': return v ? zListy_(v, kontekst.osoby, 'wykonawca') : '';
     case 'termin': return dataZapis_(v);
@@ -226,7 +230,7 @@ function kontekst_(t) {
   const mapa = {};
   t.wiersze.forEach(w => { mapa[String(w['ID'])] = String(w['Poprzedniki'] || '').split(/[\s,;]+/).filter(String); });
   return {
-    ids: Object.keys(mapa), mapa: mapa,
+    ids: Object.keys(mapa), mapa: mapa, skroty: skroty_(),
     etapy: tabela_(KARTY.etapy).wiersze.map(w => String(w['Etap'])),
     osoby: tabela_(KARTY.zespol).wiersze.map(w => String(w['Imię i nazwisko']))
   };
@@ -263,8 +267,8 @@ function zmien_(kto, dane) {
 function dodaj_(kto, dane) {
   const t = tabela_(KARTY.zadania), k = kontekst_(t), pola = Object.assign({ status: 'Backlog', priorytet: 'Średni', punkty: 1 }, dane.pola);
   ['nazwa', 'podsystem', 'etap'].forEach(p => { if (!pola[p]) throw new Error('Brak pola: ' + POLA[p]); });
-  const skrot = SKROTY[zListy_(pola.podsystem, Object.keys(SKROTY), 'podsystem')];
-  const nr = k.ids.filter(i => i.indexOf(skrot + '-') === 0).reduce((m, i) => Math.max(m, Number(i.slice(3)) || 0), 0) + 1;
+  const skrot = k.skroty[zListy_(pola.podsystem, Object.keys(k.skroty), 'podsystem')];
+  const nr = k.ids.filter(i => i.indexOf(skrot + '-') === 0).reduce((m, i) => Math.max(m, Number(i.slice(skrot.length + 1)) || 0), 0) + 1;
   const id = skrot + '-' + ('0' + nr).slice(-2);
   if (!('kolejnosc' in pola)) pola.kolejnosc = t.wiersze.reduce((m, w) => Math.max(m, Number(w['Kolejność']) || 0), 0) + 10;
   const zapis = {};

@@ -25,6 +25,8 @@ Settings > Pages > Build and deployment: źródło „Deploy from a branch”, g
 
 Po zmianie kodu skryptu wybierz Wdróż > Zarządzaj wdrożeniami > Edytuj > Nowa wersja. Adres pozostaje ten sam.
 
+Listę podsystemów i skróty identyfikatorów zadań skrypt czyta z karty Ustawienia (kolumny Podsystemy i Skrót). Nowy podsystem wystarczy dopisać w arkuszu, bez zmiany kodu.
+
 ### 3. Dostęp do panelu
 
 Odśwież arkusz. W menu Kanban wybierz „Dodaj koordynatora”, wpisz osobę i przekaż jej wyświetlony klucz. Klucz jest pokazywany jeden raz. Menu pozwala też cofnąć dostęp.

@@ -3,6 +3,13 @@ export const STATUSY = ['Backlog', 'Do zrobienia', 'W toku', 'Do sprawdzenia', '
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const suma = (lista, f) => lista.reduce((a, x) => a + f(x), 0);
 
+/** Uzupełnia listę podsystemów, gdy zadania używają nazw spoza niej. */
+export function uzgodnij(d) {
+  const uzyte = [...new Set(d.zadania.map(z => z.podsystem))];
+  if (uzyte.some(p => !d.podsystemy.includes(p))) d.podsystemy = uzyte;
+  return d;
+}
+
 /** Punkty zadań według statusu oraz udziały w całości. */
 export function postep(zadania) {
   const p = s => suma(zadania.filter(z => z.status === s), z => z.punkty);

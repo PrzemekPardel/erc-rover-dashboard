@@ -8,7 +8,7 @@ const nowy = () => {
     'Zadania': [NAGL, wiersz('KD-01', 'Pierwsze', 'Do zrobienia', 3, '', 10), wiersz('KD-02', 'Drugie', 'Backlog', 5, 'KD-01', 20), wiersz('KD-03', 'Trzecie', 'Backlog', 2, 'KD-02', 30)],
     'Zespół': [['Imię i nazwisko', 'Rola', 'Kompetencje'], ['Osoba Testowa', 'mechanika', 'CAD']],
     'Etapy': [['Etap', 'Nazwa', 'Planowany termin'], ['E1', 'Projekt', '']],
-    'Ustawienia': [['Ustawienie', 'Wartość'], ['Limit: W toku', 12], ['Limit: Do sprawdzenia', 6], ['Limit na osobę', 2], ['Data zawodów', ''], ['Komunikat na dashboard', '']],
+    'Ustawienia': [['Ustawienie', 'Wartość', 'Podsystemy', 'Skrót'], ['Limit: W toku', 12, 'Wszystkie', ''], ['Limit: Do sprawdzenia', 6, 'Kadłub', 'KD'], ['Limit na osobę', 2, 'Dron', 'DR'], ['Data zawodów', '', '', ''], ['Komunikat na dashboard', '', '', ''], ['', '', 'Próby', 'PR']],
     'Dziennik': [['Czas', 'Kto', 'ID', 'Pole', 'Było', 'Jest']],
     'Historia': [['Data', 'Punkty: wszystkie', 'Punkty: gotowe', 'Punkty: w toku', 'Punkty: do sprawdzenia', 'Postęp']]
   });
@@ -52,6 +52,11 @@ test('dodawanie zadania, osoby i ustawień', () => {
   assert.equal(s.post({ klucz: s.k, akcja: 'dodajOsobe', nazwa: 'Druga Osoba' }).ok, false);
   d = s.post({ klucz: s.k, akcja: 'ustawienia', ustawienia: { komunikat: 'Spotkanie', limitOsoba: 3, dataZawodow: '2027-09-01' }, terminy: { E1: '2027-01-31' } });
   assert.deepEqual([d.ustawienia.komunikat, d.ustawienia.limitOsoba, d.ustawienia.dataZawodow, d.etapy[0].termin], ['Spotkanie', 3, '2027-09-01', '2027-01-31']); assert.equal(s.get().ustawienia.komunikat, 'Spotkanie');
+});
+test('podsystemy i skróty pochodzą z karty Ustawienia', () => {
+  const s = nowy(); assert.deepEqual(s.get().podsystemy, ['Kadłub', 'Dron', 'Próby']);
+  const d = s.post({ klucz: s.k, akcja: 'dodaj', pola: { nazwa: 'Lot', podsystem: 'Dron', etap: 'E1' } }); assert.equal(d.nowe, 'DR-01');
+  assert.equal(s.zmien(['KD-01'], { podsystem: 'Próby' }).ok, true); assert.equal(s.zmien(['KD-01'], { podsystem: 'Wszystkie' }).ok, false);
 });
 test('ręczna zmiana statusu w arkuszu', () => {
   const s = nowy(); s.karty['Zadania'][1][2] = 'W toku'; s.srodowisko.onEdit({ range: s.listy['Zadania'].getRange(2, 3), oldValue: 'Do zrobienia' });

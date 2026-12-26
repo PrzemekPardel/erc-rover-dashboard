@@ -1,5 +1,5 @@
 import { API_URL } from './config.js';
-import { esc, postep, procent, odmiana, dataPl, dniDo } from './wspolne.js';
+import { esc, uzgodnij, postep, procent, odmiana, dataPl, dniDo } from './wspolne.js';
 
 const $ = id => document.getElementById(id);
 const param = new URLSearchParams(location.search);
@@ -13,7 +13,7 @@ let dane = null, scena = null;
 async function pobierz(url) {
   const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(25000) });
   if (!r.ok) throw new Error('HTTP ' + r.status);
-  const d = await r.json(); if (!d.ok) throw new Error(d.blad); return d;
+  const d = await r.json(); if (!d.ok) throw new Error(d.blad); return uzgodnij(d);
 }
 async function odswiez() {
   try { dane = await pobierz(API_URL || 'dane/stan.json'); }
@@ -61,7 +61,7 @@ function rysuj() {
 let nrStrony = 0;
 function strony() {
   const wg = s => dane.zadania.filter(z => z.status === s).sort((a, b) => a.kolejnosc - b.kolejnosc), w = [];
-  const n = pionowy.matches ? 5 : 3;
+  const n = pionowy.matches ? 5 : 2;
   const dodaj = (tytul, l) => { for (let i = 0; i < Math.min(l.length, 3 * n); i += n) w.push({ tytul, zadania: l.slice(i, i + n) }); };
   dodaj('Teraz w toku', wg('W toku')); dodaj('Do sprawdzenia', wg('Do sprawdzenia')); dodaj('Najbliższe zadania', wg('Do zrobienia'));
   dodaj('Ostatnio ukończone', wg('Gotowe').sort((a, b) => b.zakonczono.localeCompare(a.zakonczono)).slice(0, n));

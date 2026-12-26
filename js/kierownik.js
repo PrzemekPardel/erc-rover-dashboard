@@ -1,5 +1,5 @@
 import { API_URL } from './config.js';
-import { STATUSY, esc, suma, postep, procent, odmiana, dataPl } from './wspolne.js';
+import { STATUSY, uzgodnij, esc, suma, postep, procent, odmiana, dataPl } from './wspolne.js';
 
 const $ = id => document.getElementById(id);
 const PRIORYTETY = ['Wysoki', 'Średni', 'Niski'];
@@ -23,7 +23,7 @@ async function zapytaj(tresc, klucz = magazyn.czytaj('erc.klucz')) {
     r = await r.json();
   } catch { throw Object.assign(new Error(navigator.onLine ? 'Skrypt arkusza nie odpowiada. Sprawdź, czy we wdrożeniu Apps Script pole „Kto ma dostęp” ma wartość „Każdy”.' : 'Brak połączenia z internetem.'), { kod: 'SIEC' }); }
   if (!r.ok) throw Object.assign(new Error(r.blad), { kod: r.kod });
-  return r;
+  return uzgodnij(r);
 }
 
 async function wykonaj(tresc, komunikat) {
