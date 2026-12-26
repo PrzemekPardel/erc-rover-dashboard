@@ -113,8 +113,8 @@ function zbudujLazik(gltf, czesci) {
       if (/^D07/.test(d.id)) { grupa = new THREE.Group(); grupa.position.set(x, y, 0); srodek = [x, y, 0]; dron.add(grupa); smigla.push(grupa); }
     } else if (/^M0[1267]/.test(d.id) && przyKole) { const i = KOLO.x.reduce((n, v, j) => Math.abs(v - x) < Math.abs(KOLO.x[n] - x) ? j : n, 0); grupa = s.kola[i]; srodek = [KOLO.x[i], s.y * KOLO.y, KOLO.r]; }
     else if (/^M0/.test(d.id) && przyKole) (x > 225 ? naRocker : naBogie)();
-    else if (/^(Z01|Z04|Z06_rura_R)/.test(d.id)) naRocker();
-    else if (/^(Z02|Z03|Z05|Z06_rura_B)/.test(d.id)) naBogie();
+    else if (/^(Z01|Z04|Z06_rura_R|Z13)/.test(d.id)) naRocker();
+    else if (/^(Z02|Z03|Z05|Z06_rura_B|Z14)/.test(d.id)) naBogie();
     geo.translate(-srodek[0], -srodek[1], -srodek[2]); krawedzie.translate(-srodek[0], -srodek[1], -srodek[2]);
     const bryla = new THREE.Mesh(geo), obrys = new THREE.LineSegments(krawedzie); bryla.castShadow = true;
     grupa.add(bryla, obrys); elementy.push({ d, bryla, obrys });

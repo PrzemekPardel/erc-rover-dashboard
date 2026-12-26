@@ -43,11 +43,13 @@ Skrypt udostępnia bez klucza: numer, nazwę, status, podsystem, etap i punkty z
 
 Postęp jest równy sumie punktów zadań „Gotowe” podzielonej przez sumę punktów wszystkich zadań.
 
+Widok „Paczki z częściami” odczytuje stan z nazw zadań w postaci „Paczka A: skompletowanie (…)” i „Paczka A: montaż (…)”. Zmiana początku nazwy usuwa paczkę z widoku.
+
 ## Praca nad kodem
 
 ```
 python3 -m http.server 8000      # podgląd pod adresem http://localhost:8000
-node --test testy/*.test.js      # testy skryptu arkusza
+node --test testy/              # testy skryptu i stanu paczek
 ```
 
 Model 3D (`model/`) powstaje z dokumentacji w repozytorium `erc-rover`. Po zmianie konstrukcji należy go zbudować ponownie:

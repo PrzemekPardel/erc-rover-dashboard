@@ -36,3 +36,17 @@ export function dniDo(iso) {
   const [r, m, d] = iso.split('-').map(Number), t = new Date();
   return Math.round((Date.UTC(r, m - 1, d) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
 }
+
+/** Stan paczek z częściami odczytany z par zadań „Paczka X: skompletowanie” i „Paczka X: montaż”. Paczki bez montażu kończą na stanie „pelna”. */
+export function stanPaczek(zadania) {
+  const paczki = {};
+  for (const z of zadania) {
+    const m = /^Paczka ([A-Z]): (?:.*(skompletowanie)|montaż)/.exec(z.nazwa); if (!m) continue;
+    (paczki[m[1]] ??= {})[m[2] ? 'kompletacja' : 'montaz'] = z.status;
+  }
+  const trwa = s => s === 'W toku' || s === 'Do sprawdzenia';
+  return Object.entries(paczki).sort(([a], [b]) => a.localeCompare(b)).map(([litera, { kompletacja, montaz }]) => {
+    const pelna = kompletacja === 'Gotowe';
+    return { litera, stan: montaz === 'Gotowe' ? 'zlozona' : trwa(kompletacja) || trwa(montaz) ? 'trwa' : pelna ? 'pelna' : 'czeka' };
+  });
+}

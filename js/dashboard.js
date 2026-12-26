@@ -1,5 +1,5 @@
 import { API_URL } from './config.js';
-import { esc, uzgodnij, postep, procent, odmiana, dataPl, dniDo } from './wspolne.js';
+import { esc, uzgodnij, postep, stanPaczek, procent, odmiana, dataPl, dniDo } from './wspolne.js';
 
 const $ = id => document.getElementById(id);
 const param = new URLSearchParams(location.search);
@@ -65,9 +65,12 @@ function strony() {
   const dodaj = (tytul, l) => { for (let i = 0; i < Math.min(l.length, 3 * n); i += n) w.push({ tytul, zadania: l.slice(i, i + n) }); };
   dodaj('Teraz w toku', wg('W toku')); dodaj('Do sprawdzenia', wg('Do sprawdzenia')); dodaj('Najbliższe zadania', wg('Do zrobienia'));
   dodaj('Ostatnio ukończone', wg('Gotowe').sort((a, b) => b.zakonczono.localeCompare(a.zakonczono)).slice(0, n));
+  const p = stanPaczek(dane.zadania); if (p.length) w.push({ tytul: 'Paczki z częściami', paczki: p });
   if (dane.historia.length > 2) w.push({ tytul: 'Postęp w czasie', wykres: dane.historia });
   return w;
 }
+const STANY_PACZEK = { czeka: 'czeka', trwa: 'w toku', pelna: 'skompletowana', zlozona: 'złożona' };
+const paczki = l => `<ol class="paczki">${l.map(p => `<li class="${p.stan}" aria-label="Paczka ${p.litera}: ${STANY_PACZEK[p.stan]}">${p.litera}</li>`).join('')}</ol><p class="legenda">${['trwa', 'pelna', 'zlozona'].map(s => `<span><i class="k ${s}"></i>${STANY_PACZEK[s]}</span>`).join('')}</p>`;
 function wykres(h) {
   const W = 420, H = 210, l = 40, d = 26, t0 = Date.parse(h[0].data), t1 = Date.parse(h.at(-1).data) || t0 + 1, y = v => 10 + (H - d - 10) * (1 - v), x = t => l + (W - l - 12) * (t - t0) / Math.max(1, t1 - t0);
   const pkt = h.map(p => [x(Date.parse(p.data)), p.wszystkie ? p.gotowe / p.wszystkie : 0]), maks = Math.max(...pkt.map(p => p[1])), g = [.1, .25, .5, 1].find(v => v >= maks), k = pkt.at(-1);
@@ -80,9 +83,9 @@ function strona(krok = 1) {
   nrStrony = (nrStrony + krok) % s.length; const a = s[nrStrony];
   const wstaw = () => {
     $('listaTytul').textContent = a.tytul;
-    $('listaTresc').innerHTML = a.wykres ? wykres(a.wykres) : '<ul>' + a.zadania.map(z => `<li>${esc(z.nazwa)}<span>${esc(z.podsystem)}${z.status === 'Gotowe' && z.zakonczono ? ', ' + dataPl(z.zakonczono, { day: 'numeric', month: 'long' }) : ''}</span></li>`).join('') + '</ul>';
+    $('listaTresc').innerHTML = a.wykres ? wykres(a.wykres) : a.paczki ? paczki(a.paczki) : '<ul>' + a.zadania.map(z => `<li>${esc(z.nazwa)}<span>${esc(z.podsystem)}${z.status === 'Gotowe' && z.zakonczono ? ', ' + dataPl(z.zakonczono, { day: 'numeric', month: 'long' }) : ''}</span></li>`).join('') + '</ul>';
     // pozycje, które nie mieszczą się w całości, nie są pokazywane
-    if (!pionowy.matches) { const dol = $('lista').getBoundingClientRect().bottom - 8; $('listaTresc').querySelectorAll('li').forEach(li => { if (li.getBoundingClientRect().bottom > dol) li.hidden = true; }); }
+    if (!pionowy.matches) { const dol = $('lista').getBoundingClientRect().bottom - 8; $('listaTresc').querySelectorAll('ul li').forEach(li => { if (li.getBoundingClientRect().bottom > dol) li.hidden = true; }); }
     $('lista').classList.remove('zmiana');
   };
   if (krok) { $('lista').classList.add('zmiana'); setTimeout(wstaw, 400); } else wstaw();
