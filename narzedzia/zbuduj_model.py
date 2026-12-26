@@ -3,7 +3,7 @@
 Użycie: python narzedzia/zbuduj_model.py <katalog erc-rover>
 Wymaga pakietów cadquery, trimesh i numpy.
 """
-import base64, io, json, os, sys
+import base64, io, json, os, re, sys
 import numpy as np, trimesh
 
 ZRODLO = os.path.abspath(sys.argv[1])
@@ -21,6 +21,11 @@ with open(os.path.join(ZRODLO, "03_podglad_3D", "lazik_glb.json")) as f:
 with open(os.path.join(ZRODLO, "03_podglad_3D", "parts.json"), encoding="utf-8") as f:
     opis = json.load(f)
 
+def symbol(id_):
+    """Części kół mają na stronie sam kod pozycji i numer sztuki."""
+    return re.sub(r"^(M\d+)_.*?(__\d+)?$", lambda m: m[1] + (m[2] or ""), id_)
+
+
 scena, czesci = trimesh.Scene(), []
 for c in opis:
     if not c["glowne"]:
@@ -28,8 +33,8 @@ for c in opis:
     macierz, siatka = zrodlo.graph[c["id"]]
     m = zrodlo.geometry[siatka].copy()
     m.apply_transform(macierz)
-    scena.add_geometry(trimesh.Trimesh(m.vertices, m.faces, process=False), node_name=c["id"], geom_name=c["id"])
-    czesci.append({"id": c["id"], "p": PODSYSTEM[c["group"]], "m": c["material"], "c": c["c"]})
+    scena.add_geometry(trimesh.Trimesh(m.vertices, m.faces, process=False), node_name=symbol(c["id"]), geom_name=symbol(c["id"]))
+    czesci.append({"id": symbol(c["id"]), "p": PODSYSTEM[c["group"]], "m": c["material"], "c": c["c"]})
 for nazwa, p in dron.build().items():
     for i, miejsce in enumerate(p["placements"]):
         s, nr = p["shape"].moved(miejsce), f"{nazwa}__{i + 1}"
