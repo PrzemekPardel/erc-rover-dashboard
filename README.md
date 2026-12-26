@@ -19,7 +19,7 @@ Settings > Pages > Build and deployment: źródło „Deploy from a branch”, g
 
 1. W arkuszu otwórz Rozszerzenia > Apps Script.
 2. Zastąp zawartość pliku `Kod.gs` treścią [skrypt/Kod.gs](skrypt/Kod.gs) i zapisz.
-3. Wybierz Wdróż > Nowe wdrożenie, typ „Aplikacja internetowa”. Ustaw „Wykonaj jako: ja” oraz „Kto ma dostęp: każdy”.
+3. Wybierz Wdróż > Nowe wdrożenie, typ „Aplikacja internetowa”. Ustaw „Wykonaj jako: ja” oraz „Kto ma dostęp: Każdy”. Wariant „Każdy, kto ma konto Google” nie działa, ponieważ skrypt wymaga wtedy logowania.
 4. Zatwierdź uprawnienia i skopiuj adres kończący się na `/exec`.
 5. Wpisz adres w pliku [js/config.js](js/config.js) jako wartość `API_URL`.
 

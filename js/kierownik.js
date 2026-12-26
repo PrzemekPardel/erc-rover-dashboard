@@ -21,7 +21,7 @@ async function zapytaj(tresc, klucz = magazyn.czytaj('erc.klucz')) {
     // text/plain nie wywołuje zapytania wstępnego, którego Apps Script nie obsługuje
     r = await fetch(adres(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...tresc, klucz }), signal: AbortSignal.timeout(45000) });
     r = await r.json();
-  } catch { throw Object.assign(new Error('Brak połączenia z arkuszem. Sprawdź sieć i adres aplikacji.'), { kod: 'SIEC' }); }
+  } catch { throw Object.assign(new Error(navigator.onLine ? 'Skrypt arkusza nie odpowiada. Sprawdź, czy we wdrożeniu Apps Script pole „Kto ma dostęp” ma wartość „Każdy”.' : 'Brak połączenia z internetem.'), { kod: 'SIEC' }); }
   if (!r.ok) throw Object.assign(new Error(r.blad), { kod: r.kod });
   return r;
 }
