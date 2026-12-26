@@ -49,7 +49,7 @@ Widok „Paczki z częściami” odczytuje stan z nazw zadań w postaci „Paczk
 
 ```
 python3 -m http.server 8000      # podgląd pod adresem http://localhost:8000
-node --test testy/              # testy skryptu i stanu paczek
+node --test testy/*.test.*js        # testy skryptu i stanu paczek
 ```
 
 Model 3D (`model/`) powstaje z dokumentacji w repozytorium `erc-rover`. Po zmianie konstrukcji należy go zbudować ponownie:
