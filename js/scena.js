@@ -7,14 +7,15 @@ import { toCreasedNormals } from '../vendor/three/utils/BufferGeometryUtils.js';
 
 const MATERIALY = {
   'PA-CF': [0x6d7076, .62, .1], 'TPU 95A': [0x2b2c2f, .9, 0], 'ASA': [0xe0561f, .55, 0], 'CFRP': [0x3a3c40, .35, .3],
-  'stal': [0xc5c9ce, .3, .8], 'aluminium': [0xd5d9de, .3, .75], 'zakup': [0x9aa0a8, .4, .5], 'elektronika': [0x3f9a63, .5, .1], 'akumulator': [0xd0402f, .5, .1]
+  'stal': [0xc5c9ce, .3, .8], 'aluminium': [0xd5d9de, .3, .75], 'zakup': [0x9aa0a8, .4, .5], 'elektronika': [0x3f9a63, .5, .1], 'PETG': [0xd8dde2, .45, 0], 'sonda': [0xe6b422, .4, .3], 'akumulator': [0xd0402f, .5, .1]
 };
 const RDZA = 0xff6a3a;
 
 // Wymiary z modelu rover.py [mm]
 const KOLO = { r: 138, y: 400, x: [450, 0, -450] };
 const OS_ROCKER = [40, 470], OS_BOGIE = [-225, 455];
-const PREDKOSC = 250;              // prędkość nominalna 0,25 m/s
+const PREDKOSC = 500;              // prędkość robocza 0,5 m/s
+const DRON = [-450, 1050, 780];     // położenie drona względem łazika [mm]
 const OKRES = 24000;               // długość powtarzalnego odcinka terenu
 
 // ---------------------------------------------------------------- teren
@@ -97,7 +98,7 @@ function zbudujLazik(gltf, czesci) {
     });
     strony[s] = { rocker, bogie, kola, y };
   }
-  const elementy = [];
+  const elementy = [], dron = new THREE.Group(), smigla = []; lazik.add(dron);
   gltf.scene.updateMatrixWorld(true);
   const siatki = []; gltf.scene.traverse(o => { if (o.isMesh) siatki.push(o); });
   for (const o of siatki) {
@@ -107,15 +108,18 @@ function zbudujLazik(gltf, czesci) {
     let grupa = kadlub, srodek = [0, 0, 0];
     const naRocker = () => { grupa = s.rocker; srodek = [OS_ROCKER[0], 0, OS_ROCKER[1]]; }, naBogie = () => { grupa = s.bogie; srodek = [OS_BOGIE[0], 0, OS_BOGIE[1]]; };
     const przyKole = Math.abs(y) > 300 && z < 420;
-    if (/^M0[1267]/.test(d.id) && przyKole) { const i = KOLO.x.reduce((n, v, j) => Math.abs(v - x) < Math.abs(KOLO.x[n] - x) ? j : n, 0); grupa = s.kola[i]; srodek = [KOLO.x[i], s.y * KOLO.y, KOLO.r]; }
-    else if (/^(M0|G0)/.test(d.id) && przyKole) (x > 225 ? naRocker : naBogie)();
+    if (d.id[0] === 'D') {
+      grupa = dron;
+      if (/^D07/.test(d.id)) { grupa = new THREE.Group(); grupa.position.set(x, y, 0); srodek = [x, y, 0]; dron.add(grupa); smigla.push(grupa); }
+    } else if (/^M0[1267]/.test(d.id) && przyKole) { const i = KOLO.x.reduce((n, v, j) => Math.abs(v - x) < Math.abs(KOLO.x[n] - x) ? j : n, 0); grupa = s.kola[i]; srodek = [KOLO.x[i], s.y * KOLO.y, KOLO.r]; }
+    else if (/^M0/.test(d.id) && przyKole) (x > 225 ? naRocker : naBogie)();
     else if (/^(Z01|Z04|Z06_rura_R)/.test(d.id)) naRocker();
     else if (/^(Z02|Z03|Z05|Z06_rura_B)/.test(d.id)) naBogie();
     geo.translate(-srodek[0], -srodek[1], -srodek[2]); krawedzie.translate(-srodek[0], -srodek[1], -srodek[2]);
     const bryla = new THREE.Mesh(geo), obrys = new THREE.LineSegments(krawedzie); bryla.castShadow = true;
     grupa.add(bryla, obrys); elementy.push({ d, bryla, obrys });
   }
-  return { lazik, kadlub, strony, elementy };
+  return { lazik, kadlub, strony, elementy, dron, smigla };
 }
 
 function ustawZawieszenie(m, s) {
@@ -140,7 +144,7 @@ function ustawZawieszenie(m, s) {
 const UJECIA = {
   'Napęd i koła': [[80, 0, 330], 2550, -1.15, .16], 'Zawieszenie': [[0, 380, 350], 2100, 1.45, .12],
   'Kadłub': [[0, 0, 430], 2300, .75, .42], 'Zasilanie i elektronika': [[0, 0, 430], 2100, -2.3, .62], 'Maszt i czujniki': [[290, -110, 820], 1800, -.35, .16],
-  'Manipulator': [[80, -60, 480], 2500, -1.2, .22]
+  'Manipulator': [[80, -60, 480], 2500, -1.2, .22], 'Wyposażenie naukowe': [[-200, 60, 520], 2300, 2.5, .3], 'Dron': [[-420, 850, 780], 2300, 1.15, .2]
 };
 const OGOLNE = [[0, 0, 430], 3150, -.7, .24];
 
@@ -205,6 +209,9 @@ export async function utworzScene(el, { ruch = true } = {}) {
     if (ruch) droga += PREDKOSC * dt;
     const s = ((droga % OKRES) + OKRES) % OKRES;
     grunt.position.x = -s; ustawZawieszenie(m, droga);
+    const t = droga / PREDKOSC;                     // dron leci obok łazika
+    m.dron.position.set(DRON[0] + 90 * Math.sin(t * .31), DRON[1] + 60 * Math.sin(t * .23 + 1), DRON[2] + 45 * Math.sin(t * .7));
+    m.dron.rotation.set(.03 * Math.sin(t * .23 + 2), .05, 0); m.smigla.forEach((o, i) => { o.rotation.z = (i % 2 ? 1 : -1) * t * 23; });
     praca.opacity = .4 + .18 * Math.sin(performance.now() / 420);
     if (performance.now() > recznie || recznie === 0) {
       if (ruch) obrot += dt * .035;
@@ -224,7 +231,7 @@ export async function utworzScene(el, { ruch = true } = {}) {
   return {
     podsystemy: Object.keys(UJECIA),
     ustawPostep(s) { stan = s; maluj(); },
-    pokaz(p) { aktywny = p; cel = UJECIA[p] || OGOLNE; obrot = 0; maluj(); },
+    pokaz(p) { aktywny = p; m.dron.visible = !p || p === 'Dron'; cel = UJECIA[p] || OGOLNE; obrot = 0; maluj(); },
     przesun(x, y) { przesuniecie = [x, y]; rozmiar(); },
     krok
   };

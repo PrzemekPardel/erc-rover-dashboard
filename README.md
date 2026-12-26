@@ -50,4 +50,11 @@ python3 -m http.server 8000      # podgląd pod adresem http://localhost:8000
 node --test testy/*.test.js      # testy skryptu arkusza
 ```
 
+Model 3D (`model/`) powstaje z dokumentacji w repozytorium `erc-rover`. Po zmianie konstrukcji należy go zbudować ponownie:
+
+```
+pip install cadquery trimesh numpy
+python3 narzedzia/zbuduj_model.py ../erc-rover
+```
+
 Biblioteka three.js r170 (licencja MIT) i krój Barlow Semi Condensed (licencja OFL) są dołączone do repozytorium.
