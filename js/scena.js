@@ -85,6 +85,18 @@ function niebo() {
 
 // ---------------------------------------------------------------- łazik
 
+// Krawędzie bryły; gładkie rury dostają dodatkowo tworzące, bo same końce nie pokazują ich przebiegu
+function linieBryly(geometria, rura) {
+  const krawedzie = new THREE.EdgesGeometry(geometria, 32); if (!rura) return krawedzie;
+  geometria.computeBoundingBox();
+  const prog = geometria.boundingBox.getSize(new THREE.Vector3()).length() * .6;
+  const p = new THREE.EdgesGeometry(geometria, 1).attributes.position, a = new THREE.Vector3(), b = new THREE.Vector3(), tworzace = [];
+  for (let i = 0; i < p.count; i += 2) { a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1); if (a.distanceTo(b) > prog) tworzace.push([...a, ...b]); }
+  const krok = Math.max(1, Math.floor(tworzace.length / 12));
+  const punkty = [...krawedzie.attributes.position.array, ...tworzace.filter((_, i) => i % krok === 0).flat()];
+  return new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(punkty, 3));
+}
+
 function zbudujLazik(gltf, czesci) {
   const opis = Object.fromEntries(czesci.map(c => [c.id, c]));
   const lazik = new THREE.Group(), kadlub = new THREE.Group(); lazik.add(kadlub);
@@ -103,7 +115,7 @@ function zbudujLazik(gltf, czesci) {
   const siatki = []; gltf.scene.traverse(o => { if (o.isMesh) siatki.push(o); });
   for (const o of siatki) {
     const d = opis[o.name] || opis[o.parent?.name]; if (!d) continue;
-    const baza = o.geometry.clone().applyMatrix4(o.matrixWorld), geo = toCreasedNormals(baza, .6), krawedzie = new THREE.EdgesGeometry(baza, 32);
+    const baza = o.geometry.clone().applyMatrix4(o.matrixWorld), geo = toCreasedNormals(baza, .6), krawedzie = linieBryly(baza, d.m === 'CFRP');
     const [x, y, z] = d.c, s = strony[y > 0 ? 'L' : 'P'];
     let grupa = kadlub, srodek = [0, 0, 0];
     const naRocker = () => { grupa = s.rocker; srodek = [OS_ROCKER[0], 0, OS_ROCKER[1]]; }, naBogie = () => { grupa = s.bogie; srodek = [OS_BOGIE[0], 0, OS_BOGIE[1]]; };
