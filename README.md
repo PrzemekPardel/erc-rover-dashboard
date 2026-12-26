@@ -1,0 +1,51 @@
+# ERC Rover: dashboardy projektu
+
+Dwie strony statyczne zasilane arkuszem Google z tablicą Kanban projektu łazika.
+
+| Strona | Adres | Przeznaczenie |
+|---|---|---|
+| Dashboard publiczny | `/` | Postęp budowy, podsystemy, etapy i ruchomy model 3D. Ekran uczelniany, udostępnianie. |
+| Panel kierownika | `/kierownik/` | Przydzielanie zadań, backlog, zespół, terminy. Wymaga klucza dostępu. |
+
+Źródłem danych jest arkusz. Strony odczytują go i zmieniają przez skrypt `skrypt/Kod.gs`, uruchomiony w arkuszu jako aplikacja internetowa.
+
+## Uruchomienie
+
+### 1. GitHub Pages
+
+Settings > Pages > Build and deployment: źródło „Deploy from a branch”, gałąź `main`, katalog `/ (root)`. Strona jest dostępna po około minucie. Do czasu podłączenia arkusza dashboard publiczny pokazuje stan zapisany w `dane/stan.json`.
+
+### 2. Skrypt w arkuszu
+
+1. W arkuszu otwórz Rozszerzenia > Apps Script.
+2. Zastąp zawartość pliku `Kod.gs` treścią [skrypt/Kod.gs](skrypt/Kod.gs) i zapisz.
+3. Wybierz Wdróż > Nowe wdrożenie, typ „Aplikacja internetowa”. Ustaw „Wykonaj jako: ja” oraz „Kto ma dostęp: każdy”.
+4. Zatwierdź uprawnienia i skopiuj adres kończący się na `/exec`.
+5. Wpisz adres w pliku [js/config.js](js/config.js) jako wartość `API_URL`.
+
+Po zmianie kodu skryptu wybierz Wdróż > Zarządzaj wdrożeniami > Edytuj > Nowa wersja. Adres pozostaje ten sam.
+
+### 3. Dostęp do panelu
+
+Odśwież arkusz. W menu Kanban wybierz „Dodaj koordynatora”, wpisz osobę i przekaż jej wyświetlony klucz. Klucz jest pokazywany jeden raz. Menu pozwala też cofnąć dostęp.
+
+W tym samym menu wybierz „Włącz dzienny zapis postępu”, aby karta Historia była uzupełniana codziennie.
+
+## Ekran uczelniany
+
+Otwórz dashboard publiczny w trybie pełnoekranowym (F11). Dane odświeżają się samoczynnie. Jeżeli system ma wyłączone animacje, dopisz do adresu `?ruch=1`.
+
+## Zakres danych publicznych
+
+Skrypt udostępnia bez klucza: numer, nazwę, status, podsystem, etap i punkty zadań, terminy etapów, datę zawodów, komunikat oraz historię postępu. Nie udostępnia nazwisk, opisów, uwag ani linków do zasobów. Klucze koordynatorów są przechowywane w arkuszu wyłącznie jako skróty SHA-256. Klucza nie należy umieszczać w repozytorium.
+
+Postęp jest równy sumie punktów zadań „Gotowe” podzielonej przez sumę punktów wszystkich zadań.
+
+## Praca nad kodem
+
+```
+python3 -m http.server 8000      # podgląd pod adresem http://localhost:8000
+node --test testy/*.test.js      # testy skryptu arkusza
+```
+
+Biblioteka three.js r170 (licencja MIT) i krój Barlow Semi Condensed (licencja OFL) są dołączone do repozytorium.

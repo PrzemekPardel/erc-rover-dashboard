@@ -1,0 +1,1005 @@
+{
+ "ok": true,
+ "czas": "2026-12-26T18:00:00Z",
+ "podsystemy": [
+  "Moduły kół",
+  "Gniazda i złącza",
+  "Zawieszenie",
+  "Kadłub",
+  "Zasilanie i elektronika",
+  "Maszt i czujniki",
+  "Manipulator",
+  "Oprogramowanie",
+  "Próby",
+  "Organizacja"
+ ],
+ "etapy": [
+  {
+   "id": "E1",
+   "nazwa": "Projekt zwolniony do produkcji",
+   "termin": ""
+  },
+  {
+   "id": "E2",
+   "nazwa": "Zakupy i zlecenia",
+   "termin": ""
+  },
+  {
+   "id": "E3",
+   "nazwa": "Pierwszy moduł koła",
+   "termin": ""
+  },
+  {
+   "id": "E4",
+   "nazwa": "Części i podzespoły",
+   "termin": ""
+  },
+  {
+   "id": "E5",
+   "nazwa": "Łazik zmontowany",
+   "termin": ""
+  },
+  {
+   "id": "E6",
+   "nazwa": "Autonomia i samonaprawa",
+   "termin": ""
+  },
+  {
+   "id": "E7",
+   "nazwa": "Próby terenowe",
+   "termin": ""
+  },
+  {
+   "id": "E8",
+   "nazwa": "Start w ERC 2027",
+   "termin": ""
+  }
+ ],
+ "historia": [],
+ "ustawienia": {
+  "dataZawodow": "",
+  "komunikat": ""
+ },
+ "zadania": [
+  {
+   "id": "OR-01",
+   "nazwa": "Koncepcja łazika",
+   "status": "Gotowe",
+   "podsystem": "Organizacja",
+   "etap": "E1",
+   "punkty": 5,
+   "kolejnosc": 10,
+   "zakonczono": "2026-12-16"
+  },
+  {
+   "id": "OR-02",
+   "nazwa": "Przegląd modelu 3D i plików CAD",
+   "status": "Do sprawdzenia",
+   "podsystem": "Organizacja",
+   "etap": "E1",
+   "punkty": 8,
+   "kolejnosc": 20,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-03",
+   "nazwa": "Przegląd zestawienia części (BOM)",
+   "status": "Do sprawdzenia",
+   "podsystem": "Organizacja",
+   "etap": "E1",
+   "punkty": 2,
+   "kolejnosc": 30,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-04",
+   "nazwa": "Przegląd rysunków 2D",
+   "status": "Do sprawdzenia",
+   "podsystem": "Organizacja",
+   "etap": "E1",
+   "punkty": 2,
+   "kolejnosc": 40,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-05",
+   "nazwa": "Przegląd schematu elektrycznego",
+   "status": "Do sprawdzenia",
+   "podsystem": "Organizacja",
+   "etap": "E1",
+   "punkty": 3,
+   "kolejnosc": 50,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-06",
+   "nazwa": "Przegląd instrukcji montażu i druku",
+   "status": "Do sprawdzenia",
+   "podsystem": "Organizacja",
+   "etap": "E1",
+   "punkty": 2,
+   "kolejnosc": 60,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-07",
+   "nazwa": "Dostęp studentów do repozytorium i arkusza",
+   "status": "Do zrobienia",
+   "podsystem": "Organizacja",
+   "etap": "E1",
+   "punkty": 1,
+   "kolejnosc": 70,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-08",
+   "nazwa": "Zasady pracy zespołu i bezpieczeństwa w warsztacie",
+   "status": "Do zrobienia",
+   "podsystem": "Organizacja",
+   "etap": "E1",
+   "punkty": 2,
+   "kolejnosc": 80,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-09",
+   "nazwa": "Analiza regulaminu ERC 2027",
+   "status": "Backlog",
+   "podsystem": "Organizacja",
+   "etap": "E1",
+   "punkty": 3,
+   "kolejnosc": 90,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-10",
+   "nazwa": "Decyzja o masie łazika",
+   "status": "Do zrobienia",
+   "podsystem": "Organizacja",
+   "etap": "E1",
+   "punkty": 1,
+   "kolejnosc": 100,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-11",
+   "nazwa": "Finansowanie i harmonogram zakupów",
+   "status": "Do zrobienia",
+   "podsystem": "Organizacja",
+   "etap": "E2",
+   "punkty": 3,
+   "kolejnosc": 110,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-12",
+   "nazwa": "Zgłoszenie do ERC 2027",
+   "status": "Backlog",
+   "podsystem": "Organizacja",
+   "etap": "E8",
+   "punkty": 3,
+   "kolejnosc": 120,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-13",
+   "nazwa": "Dokumentacja konkursowa",
+   "status": "Backlog",
+   "podsystem": "Organizacja",
+   "etap": "E8",
+   "punkty": 8,
+   "kolejnosc": 130,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-14",
+   "nazwa": "Logistyka wyjazdu na zawody",
+   "status": "Backlog",
+   "podsystem": "Organizacja",
+   "etap": "E8",
+   "punkty": 3,
+   "kolejnosc": 140,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-15",
+   "nazwa": "Udział w zawodach ERC 2027",
+   "status": "Backlog",
+   "podsystem": "Organizacja",
+   "etap": "E8",
+   "punkty": 8,
+   "kolejnosc": 150,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-16",
+   "nazwa": "Pozyskanie sponsorów",
+   "status": "Do zrobienia",
+   "podsystem": "Organizacja",
+   "etap": "E2",
+   "punkty": 5,
+   "kolejnosc": 160,
+   "zakonczono": ""
+  },
+  {
+   "id": "OR-17",
+   "nazwa": "Relacje z postępu prac",
+   "status": "Backlog",
+   "podsystem": "Organizacja",
+   "etap": "E4",
+   "punkty": 3,
+   "kolejnosc": 170,
+   "zakonczono": ""
+  },
+  {
+   "id": "MK-01",
+   "nazwa": "Pomiar egzemplarza napędu GIM8108-8",
+   "status": "Backlog",
+   "podsystem": "Moduły kół",
+   "etap": "E1",
+   "punkty": 1,
+   "kolejnosc": 180,
+   "zakonczono": ""
+  },
+  {
+   "id": "MK-02",
+   "nazwa": "Obliczenia MES widelca M03",
+   "status": "Do zrobienia",
+   "podsystem": "Moduły kół",
+   "etap": "E1",
+   "punkty": 5,
+   "kolejnosc": 190,
+   "zakonczono": ""
+  },
+  {
+   "id": "MK-03",
+   "nazwa": "Próba pełzania i trakcji opony TPU",
+   "status": "Backlog",
+   "podsystem": "Moduły kół",
+   "etap": "E3",
+   "punkty": 3,
+   "kolejnosc": 200,
+   "zakonczono": ""
+  },
+  {
+   "id": "MK-04",
+   "nazwa": "Druk części pierwszego modułu koła",
+   "status": "Backlog",
+   "podsystem": "Moduły kół",
+   "etap": "E3",
+   "punkty": 3,
+   "kolejnosc": 210,
+   "zakonczono": ""
+  },
+  {
+   "id": "MK-05",
+   "nazwa": "Zlecenie części aluminiowych",
+   "status": "Backlog",
+   "podsystem": "Moduły kół",
+   "etap": "E2",
+   "punkty": 2,
+   "kolejnosc": 220,
+   "zakonczono": ""
+  },
+  {
+   "id": "MK-06",
+   "nazwa": "Montaż pierwszego modułu koła",
+   "status": "Backlog",
+   "podsystem": "Moduły kół",
+   "etap": "E3",
+   "punkty": 3,
+   "kolejnosc": 230,
+   "zakonczono": ""
+  },
+  {
+   "id": "MK-07",
+   "nazwa": "Próba cieplna napędu w module",
+   "status": "Backlog",
+   "podsystem": "Moduły kół",
+   "etap": "E3",
+   "punkty": 3,
+   "kolejnosc": 240,
+   "zakonczono": ""
+  },
+  {
+   "id": "MK-08",
+   "nazwa": "Druk serii opon M01",
+   "status": "Backlog",
+   "podsystem": "Moduły kół",
+   "etap": "E4",
+   "punkty": 5,
+   "kolejnosc": 250,
+   "zakonczono": ""
+  },
+  {
+   "id": "MK-09",
+   "nazwa": "Druk serii obręczy, widelców i wtyków",
+   "status": "Backlog",
+   "podsystem": "Moduły kół",
+   "etap": "E4",
+   "punkty": 8,
+   "kolejnosc": 260,
+   "zakonczono": ""
+  },
+  {
+   "id": "MK-10",
+   "nazwa": "Montaż pozostałych siedmiu modułów",
+   "status": "Backlog",
+   "podsystem": "Moduły kół",
+   "etap": "E4",
+   "punkty": 5,
+   "kolejnosc": 270,
+   "zakonczono": ""
+  },
+  {
+   "id": "GN-01",
+   "nazwa": "Dobór pinów sprężynowych",
+   "status": "Do zrobienia",
+   "podsystem": "Gniazda i złącza",
+   "etap": "E1",
+   "punkty": 2,
+   "kolejnosc": 280,
+   "zakonczono": ""
+  },
+  {
+   "id": "GN-02",
+   "nazwa": "Próbka prowadnicy teowej i krzywki",
+   "status": "Do zrobienia",
+   "podsystem": "Gniazda i złącza",
+   "etap": "E1",
+   "punkty": 3,
+   "kolejnosc": 290,
+   "zakonczono": ""
+  },
+  {
+   "id": "GN-03",
+   "nazwa": "Montaż pierwszego gniazda ze stykami",
+   "status": "Backlog",
+   "podsystem": "Gniazda i złącza",
+   "etap": "E3",
+   "punkty": 3,
+   "kolejnosc": 300,
+   "zakonczono": ""
+  },
+  {
+   "id": "GN-04",
+   "nazwa": "Próba trwałości zamka i styków",
+   "status": "Backlog",
+   "podsystem": "Gniazda i złącza",
+   "etap": "E3",
+   "punkty": 3,
+   "kolejnosc": 310,
+   "zakonczono": ""
+  },
+  {
+   "id": "GN-05",
+   "nazwa": "Druk gniazd i stojaków pokładowych",
+   "status": "Backlog",
+   "podsystem": "Gniazda i złącza",
+   "etap": "E4",
+   "punkty": 3,
+   "kolejnosc": 320,
+   "zakonczono": ""
+  },
+  {
+   "id": "GN-06",
+   "nazwa": "Uzbrojenie gniazd wahaczy i pokładu",
+   "status": "Backlog",
+   "podsystem": "Gniazda i złącza",
+   "etap": "E4",
+   "punkty": 5,
+   "kolejnosc": 330,
+   "zakonczono": ""
+  },
+  {
+   "id": "ZW-01",
+   "nazwa": "Obliczenia MES węzłów zawieszenia",
+   "status": "Do zrobienia",
+   "podsystem": "Zawieszenie",
+   "etap": "E1",
+   "punkty": 5,
+   "kolejnosc": 340,
+   "zakonczono": ""
+  },
+  {
+   "id": "ZW-02",
+   "nazwa": "Próba klejenia rur CFRP z PA12-CF",
+   "status": "Backlog",
+   "podsystem": "Zawieszenie",
+   "etap": "E1",
+   "punkty": 3,
+   "kolejnosc": 350,
+   "zakonczono": ""
+  },
+  {
+   "id": "ZW-03",
+   "nazwa": "Druk węzłów i piast zawieszenia",
+   "status": "Backlog",
+   "podsystem": "Zawieszenie",
+   "etap": "E4",
+   "punkty": 5,
+   "kolejnosc": 360,
+   "zakonczono": ""
+  },
+  {
+   "id": "ZW-04",
+   "nazwa": "Przyrząd do klejenia wahaczy",
+   "status": "Backlog",
+   "podsystem": "Zawieszenie",
+   "etap": "E4",
+   "punkty": 2,
+   "kolejnosc": 370,
+   "zakonczono": ""
+  },
+  {
+   "id": "ZW-05",
+   "nazwa": "Cięcie i przygotowanie rur CFRP",
+   "status": "Backlog",
+   "podsystem": "Zawieszenie",
+   "etap": "E4",
+   "punkty": 2,
+   "kolejnosc": 380,
+   "zakonczono": ""
+  },
+  {
+   "id": "ZW-06",
+   "nazwa": "Montaż wahaczy lewego i prawego",
+   "status": "Backlog",
+   "podsystem": "Zawieszenie",
+   "etap": "E4",
+   "punkty": 5,
+   "kolejnosc": 390,
+   "zakonczono": ""
+  },
+  {
+   "id": "ZW-07",
+   "nazwa": "Montaż belki różnicowej",
+   "status": "Backlog",
+   "podsystem": "Zawieszenie",
+   "etap": "E5",
+   "punkty": 3,
+   "kolejnosc": 400,
+   "zakonczono": ""
+  },
+  {
+   "id": "ZW-08",
+   "nazwa": "Blokada przegubów zawieszenia",
+   "status": "Backlog",
+   "podsystem": "Zawieszenie",
+   "etap": "E5",
+   "punkty": 3,
+   "kolejnosc": 410,
+   "zakonczono": ""
+  },
+  {
+   "id": "KD-01",
+   "nazwa": "Próba płaskości paneli kadłuba",
+   "status": "Backlog",
+   "podsystem": "Kadłub",
+   "etap": "E1",
+   "punkty": 2,
+   "kolejnosc": 420,
+   "zakonczono": ""
+  },
+  {
+   "id": "KD-02",
+   "nazwa": "Druk paneli, ścian i naroży kadłuba",
+   "status": "Backlog",
+   "podsystem": "Kadłub",
+   "etap": "E4",
+   "punkty": 5,
+   "kolejnosc": 430,
+   "zakonczono": ""
+  },
+  {
+   "id": "KD-03",
+   "nazwa": "Montaż ramy i ścian kadłuba",
+   "status": "Backlog",
+   "podsystem": "Kadłub",
+   "etap": "E4",
+   "punkty": 3,
+   "kolejnosc": 440,
+   "zakonczono": ""
+  },
+  {
+   "id": "KD-04",
+   "nazwa": "Połączenie kadłuba, zawieszenia i modułów",
+   "status": "Backlog",
+   "podsystem": "Kadłub",
+   "etap": "E5",
+   "punkty": 3,
+   "kolejnosc": 450,
+   "zakonczono": ""
+  },
+  {
+   "id": "KD-05",
+   "nazwa": "Zabezpieczenie przed pyłem i zamknięcie pokryw",
+   "status": "Backlog",
+   "podsystem": "Kadłub",
+   "etap": "E5",
+   "punkty": 2,
+   "kolejnosc": 460,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-01",
+   "nazwa": "Zakup próbny napędu GIM8108-8",
+   "status": "Do zrobienia",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E1",
+   "punkty": 2,
+   "kolejnosc": 470,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-02",
+   "nazwa": "Zakup napędów, elektroniki i złączy",
+   "status": "Backlog",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E2",
+   "punkty": 3,
+   "kolejnosc": 480,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-03",
+   "nazwa": "Zakup rur CFRP, łożysk i elementów złącznych",
+   "status": "Backlog",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E2",
+   "punkty": 2,
+   "kolejnosc": 490,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-04",
+   "nazwa": "Zakup próbny filamentów i rury CFRP",
+   "status": "Do zrobienia",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E1",
+   "punkty": 2,
+   "kolejnosc": 500,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-05",
+   "nazwa": "Stanowisko testowe napędu z CAN",
+   "status": "Backlog",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E3",
+   "punkty": 3,
+   "kolejnosc": 510,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-06",
+   "nazwa": "Schemat ideowy płytki PDB",
+   "status": "Do zrobienia",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E1",
+   "punkty": 5,
+   "kolejnosc": 520,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-07",
+   "nazwa": "Projekt PCB i zamówienie PDB",
+   "status": "Backlog",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E2",
+   "punkty": 8,
+   "kolejnosc": 530,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-08",
+   "nazwa": "Montaż i uruchomienie PDB",
+   "status": "Backlog",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E4",
+   "punkty": 5,
+   "kolejnosc": 540,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-09",
+   "nazwa": "Pakiet akumulatora 6S4P z BMS",
+   "status": "Backlog",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E4",
+   "punkty": 5,
+   "kolejnosc": 550,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-10",
+   "nazwa": "Bilans prądów i dobór przetwornic",
+   "status": "Do zrobienia",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E1",
+   "punkty": 2,
+   "kolejnosc": 560,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-11",
+   "nazwa": "Obwód STOP i stycznik",
+   "status": "Backlog",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E4",
+   "punkty": 3,
+   "kolejnosc": 570,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-12",
+   "nazwa": "Instalacja elektryczna w kadłubie",
+   "status": "Backlog",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E5",
+   "punkty": 5,
+   "kolejnosc": 580,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-13",
+   "nazwa": "Pierwsze uruchomienie instalacji",
+   "status": "Backlog",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E5",
+   "punkty": 3,
+   "kolejnosc": 590,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-14",
+   "nazwa": "Weryfikacja pinów w STM32CubeMX",
+   "status": "Do zrobienia",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E1",
+   "punkty": 1,
+   "kolejnosc": 600,
+   "zakonczono": ""
+  },
+  {
+   "id": "EL-15",
+   "nazwa": "Zakup filamentów na serię",
+   "status": "Backlog",
+   "podsystem": "Zasilanie i elektronika",
+   "etap": "E2",
+   "punkty": 2,
+   "kolejnosc": 610,
+   "zakonczono": ""
+  },
+  {
+   "id": "MC-01",
+   "nazwa": "Druk i montaż masztu z głowicą",
+   "status": "Backlog",
+   "podsystem": "Maszt i czujniki",
+   "etap": "E4",
+   "punkty": 3,
+   "kolejnosc": 620,
+   "zakonczono": ""
+  },
+  {
+   "id": "MC-02",
+   "nazwa": "Uruchomienie kamery OAK-D Pro W",
+   "status": "Backlog",
+   "podsystem": "Maszt i czujniki",
+   "etap": "E3",
+   "punkty": 3,
+   "kolejnosc": 630,
+   "zakonczono": ""
+  },
+  {
+   "id": "MC-03",
+   "nazwa": "Uruchomienie IMU BNO085",
+   "status": "Backlog",
+   "podsystem": "Maszt i czujniki",
+   "etap": "E3",
+   "punkty": 2,
+   "kolejnosc": 640,
+   "zakonczono": ""
+  },
+  {
+   "id": "MC-04",
+   "nazwa": "Montaż czujników na łaziku i kalibracja układów",
+   "status": "Backlog",
+   "podsystem": "Maszt i czujniki",
+   "etap": "E5",
+   "punkty": 3,
+   "kolejnosc": 650,
+   "zakonczono": ""
+  },
+  {
+   "id": "MN-01",
+   "nazwa": "Pomiar i ważenie napędów ramienia",
+   "status": "Backlog",
+   "podsystem": "Manipulator",
+   "etap": "E3",
+   "punkty": 1,
+   "kolejnosc": 660,
+   "zakonczono": ""
+  },
+  {
+   "id": "MN-02",
+   "nazwa": "Stateczność i udźwig z wysuniętym ramieniem",
+   "status": "Do zrobienia",
+   "podsystem": "Manipulator",
+   "etap": "E1",
+   "punkty": 3,
+   "kolejnosc": 670,
+   "zakonczono": ""
+  },
+  {
+   "id": "MN-03",
+   "nazwa": "Druk części manipulatora i chwytaka",
+   "status": "Backlog",
+   "podsystem": "Manipulator",
+   "etap": "E4",
+   "punkty": 5,
+   "kolejnosc": 680,
+   "zakonczono": ""
+  },
+  {
+   "id": "MN-04",
+   "nazwa": "Montaż manipulatora",
+   "status": "Backlog",
+   "podsystem": "Manipulator",
+   "etap": "E4",
+   "punkty": 5,
+   "kolejnosc": 690,
+   "zakonczono": ""
+  },
+  {
+   "id": "MN-05",
+   "nazwa": "Klucz 13 mm i tolerancja trafienia",
+   "status": "Backlog",
+   "podsystem": "Manipulator",
+   "etap": "E4",
+   "punkty": 2,
+   "kolejnosc": 700,
+   "zakonczono": ""
+  },
+  {
+   "id": "MN-06",
+   "nazwa": "Kinematyka i sterowanie ramieniem",
+   "status": "Backlog",
+   "podsystem": "Manipulator",
+   "etap": "E6",
+   "punkty": 8,
+   "kolejnosc": 710,
+   "zakonczono": ""
+  },
+  {
+   "id": "MN-07",
+   "nazwa": "Lokalizacja złącza znacznikami AprilTag",
+   "status": "Backlog",
+   "podsystem": "Manipulator",
+   "etap": "E6",
+   "punkty": 3,
+   "kolejnosc": 720,
+   "zakonczono": ""
+  },
+  {
+   "id": "MN-08",
+   "nazwa": "Autonomiczna wymiana modułu",
+   "status": "Backlog",
+   "podsystem": "Manipulator",
+   "etap": "E6",
+   "punkty": 13,
+   "kolejnosc": 730,
+   "zakonczono": ""
+  },
+  {
+   "id": "OP-01",
+   "nazwa": "Struktura repozytorium oprogramowania",
+   "status": "Do zrobienia",
+   "podsystem": "Oprogramowanie",
+   "etap": "E3",
+   "punkty": 2,
+   "kolejnosc": 740,
+   "zakonczono": ""
+  },
+  {
+   "id": "OP-02",
+   "nazwa": "L1: sterowanie napędami i magistrala CAN",
+   "status": "Backlog",
+   "podsystem": "Oprogramowanie",
+   "etap": "E3",
+   "punkty": 8,
+   "kolejnosc": 750,
+   "zakonczono": ""
+  },
+  {
+   "id": "OP-03",
+   "nazwa": "L1: identyfikacja modułów w gniazdach",
+   "status": "Backlog",
+   "podsystem": "Oprogramowanie",
+   "etap": "E4",
+   "punkty": 3,
+   "kolejnosc": 760,
+   "zakonczono": ""
+  },
+  {
+   "id": "OP-04",
+   "nazwa": "Model URDF i symulacja łazika",
+   "status": "Backlog",
+   "podsystem": "Oprogramowanie",
+   "etap": "E4",
+   "punkty": 5,
+   "kolejnosc": 770,
+   "zakonczono": ""
+  },
+  {
+   "id": "OP-05",
+   "nazwa": "Jazda ręczna i telemetria",
+   "status": "Backlog",
+   "podsystem": "Oprogramowanie",
+   "etap": "E5",
+   "punkty": 5,
+   "kolejnosc": 780,
+   "zakonczono": ""
+  },
+  {
+   "id": "OP-06",
+   "nazwa": "L2: wykrywanie uszkodzeń modułów",
+   "status": "Backlog",
+   "podsystem": "Oprogramowanie",
+   "etap": "E6",
+   "punkty": 8,
+   "kolejnosc": 790,
+   "zakonczono": ""
+  },
+  {
+   "id": "OP-07",
+   "nazwa": "L3: lokalizacja i mapa z czujników pokładowych",
+   "status": "Backlog",
+   "podsystem": "Oprogramowanie",
+   "etap": "E6",
+   "punkty": 8,
+   "kolejnosc": 800,
+   "zakonczono": ""
+  },
+  {
+   "id": "OP-08",
+   "nazwa": "L3: planowanie trasy i celów",
+   "status": "Backlog",
+   "podsystem": "Oprogramowanie",
+   "etap": "E6",
+   "punkty": 8,
+   "kolejnosc": 810,
+   "zakonczono": ""
+  },
+  {
+   "id": "OP-09",
+   "nazwa": "L4: reguła decyzji o naprawie",
+   "status": "Backlog",
+   "podsystem": "Oprogramowanie",
+   "etap": "E6",
+   "punkty": 5,
+   "kolejnosc": 820,
+   "zakonczono": ""
+  },
+  {
+   "id": "OP-10",
+   "nazwa": "L5: uczenie parametrów na pokładzie",
+   "status": "Backlog",
+   "podsystem": "Oprogramowanie",
+   "etap": "E6",
+   "punkty": 5,
+   "kolejnosc": 830,
+   "zakonczono": ""
+  },
+  {
+   "id": "OP-11",
+   "nazwa": "Dodanie danych i kodu symulacji z preprintu",
+   "status": "Do zrobienia",
+   "podsystem": "Oprogramowanie",
+   "etap": "E1",
+   "punkty": 1,
+   "kolejnosc": 840,
+   "zakonczono": ""
+  },
+  {
+   "id": "PR-01",
+   "nazwa": "Próba stanowiskowa napędów łazika",
+   "status": "Backlog",
+   "podsystem": "Próby",
+   "etap": "E5",
+   "punkty": 2,
+   "kolejnosc": 850,
+   "zakonczono": ""
+  },
+  {
+   "id": "PR-02",
+   "nazwa": "Próba zamków wszystkich gniazd",
+   "status": "Backlog",
+   "podsystem": "Próby",
+   "etap": "E5",
+   "punkty": 2,
+   "kolejnosc": 860,
+   "zakonczono": ""
+  },
+  {
+   "id": "PR-03",
+   "nazwa": "Budowa toru próbnego",
+   "status": "Backlog",
+   "podsystem": "Próby",
+   "etap": "E7",
+   "punkty": 5,
+   "kolejnosc": 870,
+   "zakonczono": ""
+  },
+  {
+   "id": "PR-04",
+   "nazwa": "Próby nachylenia z 6, 5 i 4 modułami",
+   "status": "Backlog",
+   "podsystem": "Próby",
+   "etap": "E7",
+   "punkty": 5,
+   "kolejnosc": 880,
+   "zakonczono": ""
+  },
+  {
+   "id": "PR-05",
+   "nazwa": "Czas i niezawodność wymiany modułu",
+   "status": "Backlog",
+   "podsystem": "Próby",
+   "etap": "E7",
+   "punkty": 5,
+   "kolejnosc": 890,
+   "zakonczono": ""
+  },
+  {
+   "id": "PR-06",
+   "nazwa": "Przejazdy autonomiczne z uszkodzeniami",
+   "status": "Backlog",
+   "podsystem": "Próby",
+   "etap": "E7",
+   "punkty": 8,
+   "kolejnosc": 900,
+   "zakonczono": ""
+  },
+  {
+   "id": "PR-07",
+   "nazwa": "Próba czasu pracy na akumulatorze",
+   "status": "Backlog",
+   "podsystem": "Próby",
+   "etap": "E7",
+   "punkty": 2,
+   "kolejnosc": 910,
+   "zakonczono": ""
+  },
+  {
+   "id": "PR-08",
+   "nazwa": "Ponowna symulacja z wartościami zmierzonymi",
+   "status": "Backlog",
+   "podsystem": "Próby",
+   "etap": "E7",
+   "punkty": 5,
+   "kolejnosc": 920,
+   "zakonczono": ""
+  },
+  {
+   "id": "PR-09",
+   "nazwa": "Publikacja wyników prototypu",
+   "status": "Backlog",
+   "podsystem": "Próby",
+   "etap": "E8",
+   "punkty": 8,
+   "kolejnosc": 930,
+   "zakonczono": ""
+  },
+  {
+   "id": "PR-10",
+   "nazwa": "Próba generalna przed zawodami",
+   "status": "Backlog",
+   "podsystem": "Próby",
+   "etap": "E8",
+   "punkty": 5,
+   "kolejnosc": 940,
+   "zakonczono": ""
+  }
+ ]
+}

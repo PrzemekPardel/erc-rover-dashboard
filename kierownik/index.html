@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERC Rover: zarządzanie zadaniami</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'">
+<link rel="icon" href="../grafika/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/fonty.css">
+<link rel="stylesheet" href="../css/kierownik.css">
+</head>
+<body>
+<section id="logowanie" hidden>
+  <form id="formLogowania">
+    <img src="../grafika/logo.svg" alt="ERC Rover">
+    <h1>Zarządzanie zadaniami</h1>
+    <label id="poleAdres">Adres aplikacji Apps Script<input name="adres" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+    <label>Klucz dostępu<input name="klucz" type="password" required autocomplete="current-password"></label>
+    <label class="wiersz"><input name="pamietaj" type="checkbox"> Zapamiętaj na tym urządzeniu</label>
+    <p class="blad" role="alert"></p>
+    <button class="glowny">Otwórz panel</button>
+    <p class="cichy">Klucz nadaje właściciel arkusza w menu Kanban, pozycja „Dodaj koordynatora”.</p>
+  </form>
+</section>
+
+<div id="panel" hidden>
+  <header>
+    <img src="../grafika/logo_ciemne_tlo.svg" alt="ERC Rover">
+    <nav aria-label="Widoki">
+      <button data-widok="tablica">Tablica</button><button data-widok="backlog">Backlog</button><button data-widok="zespol">Zespół</button><button data-widok="ustawienia">Ustawienia</button>
+    </nav>
+    <div id="podsumowanie"></div>
+    <a href="../" target="_blank" rel="noopener">Dashboard publiczny</a>
+    <button id="wyloguj"></button>
+  </header>
+  <div id="filtry" role="search">
+    <input id="szukaj" type="search" placeholder="Szukaj zadania" aria-label="Szukaj zadania">
+    <select id="fPodsystem" aria-label="Podsystem"></select>
+    <select id="fEtap" aria-label="Etap"></select>
+    <select id="fOsoba" aria-label="Wykonawca"></select>
+    <label class="wiersz"><input id="fGotowe" type="checkbox"> Tylko możliwe do rozpoczęcia</label>
+    <button id="wyczysc" hidden>Wyczyść filtry</button>
+    <span class="odstep"></span>
+    <button id="odswiez">Odśwież</button>
+    <button id="nowe" class="glowny">Dodaj zadanie</button>
+  </div>
+  <main id="widok" tabindex="-1"></main>
+</div>
+
+<dialog id="okno" aria-labelledby="oknoTytul"></dialog>
+<div id="powiadomienia" role="status" aria-live="polite"></div>
+<script type="module" src="../js/kierownik.js"></script>
+</body>
+</html>

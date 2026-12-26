@@ -1,0 +1,31 @@
+export const STATUSY = ['Backlog', 'Do zrobienia', 'W toku', 'Do sprawdzenia', 'Gotowe'];
+
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const suma = (lista, f) => lista.reduce((a, x) => a + f(x), 0);
+
+/** Punkty zadań według statusu oraz udziały w całości. */
+export function postep(zadania) {
+  const p = s => suma(zadania.filter(z => z.status === s), z => z.punkty);
+  const razem = suma(zadania, z => z.punkty), gotowe = p('Gotowe'), wToku = p('W toku') + p('Do sprawdzenia');
+  return { razem, gotowe, wToku, udzial: razem ? gotowe / razem : 0, udzialWToku: razem ? wToku / razem : 0, liczba: zadania.length };
+}
+
+export const procent = (x, m = 0) => (x * 100).toLocaleString('pl-PL', { minimumFractionDigits: m, maximumFractionDigits: m }) + '%';
+
+export function odmiana(n, jeden, kilka, wiele) {
+  if (n === 1) return jeden;
+  const d = n % 10, s = n % 100;
+  return d >= 2 && d <= 4 && (s < 12 || s > 14) ? kilka : wiele;
+}
+
+export function dataPl(iso, opcje = { day: 'numeric', month: 'long', year: 'numeric' }) {
+  if (!iso) return '';
+  const [r, m, d] = iso.slice(0, 10).split('-').map(Number);
+  return new Date(r, m - 1, d).toLocaleDateString('pl-PL', opcje);
+}
+
+/** Liczba dni od dziś do podanej daty (czas lokalny). */
+export function dniDo(iso) {
+  const [r, m, d] = iso.split('-').map(Number), t = new Date();
+  return Math.round((Date.UTC(r, m - 1, d) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERC Rover: postęp projektu</title>
+<meta name="description" content="Postęp budowy łazika planetarnego z wymiennymi modułami kół, przygotowywanego przez Koło Naukowe Informatyków na European Rover Challenge.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uLhD/r2Bu+yRMzVNGyOPQhGusfjjpgJEKiXwWQIiBOQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com">
+<meta property="og:title" content="ERC Rover: postęp projektu">
+<meta property="og:image" content="grafika/udostepnianie.png">
+<meta name="theme-color" content="#17191C">
+<link rel="icon" href="grafika/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="grafika/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="grafika/favicon-180.png">
+<link rel="stylesheet" href="css/fonty.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="scena" aria-hidden="true"></div>
+<main>
+  <header>
+    <h1><img src="grafika/logo_ciemne_tlo.svg" alt="ERC Rover"></h1>
+    <p id="komunikat" hidden></p>
+    <div id="zegar"><b id="godzina"></b><span id="dzien"></span></div>
+  </header>
+
+  <section id="glowny" aria-labelledby="tytulPostep">
+    <h2 id="tytulPostep">Postęp budowy łazika</h2>
+    <div id="procent">…</div>
+    <div class="pasek duzy" id="pasekGlowny"></div>
+    <p id="liczby"></p>
+    <p id="odliczanie" hidden></p>
+  </section>
+
+  <div id="podpis" aria-hidden="true"><span id="podpisNazwa"></span><b id="podpisProcent"></b></div>
+
+  <aside>
+    <section aria-labelledby="tytulPod">
+      <h2 id="tytulPod">Podsystemy</h2>
+      <ul id="podsystemy"></ul>
+      <p class="legenda"><span><i class="k gotowe"></i>gotowe</span><span><i class="k wtoku"></i>w toku lub do sprawdzenia</span></p>
+    </section>
+    <section id="lista" aria-live="off">
+      <h2 id="listaTytul"></h2>
+      <div id="listaTresc"></div>
+    </section>
+  </aside>
+
+  <section id="etapy" aria-label="Etapy projektu"><ol></ol></section>
+  <footer><span id="zrodlo"></span><span>Koło Naukowe Informatyków, Akademia Nauk Stosowanych w Nowym Sączu</span></footer>
+</main>
+<script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
