@@ -37,16 +37,17 @@ export function dniDo(iso) {
   return Math.round((Date.UTC(r, m - 1, d) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
 }
 
-/** Stan paczek z częściami odczytany z par zadań „Paczka X: skompletowanie” i „Paczka X: montaż”. Paczki bez montażu kończą na stanie „pelna”. */
+/** Stan paczek z częściami odczytany z zadań „Paczka X: zamówienie…”, „Paczka X: skompletowanie…” i „Paczka X: montaż…”. Paczki bez montażu kończą na stanie „pelna”. */
 export function stanPaczek(zadania) {
   const paczki = {};
   for (const z of zadania) {
-    const m = /^Paczka ([A-Z]): (?:.*(skompletowanie)|montaż)/.exec(z.nazwa); if (!m) continue;
-    (paczki[m[1]] ??= {})[m[2] ? 'kompletacja' : 'montaz'] = z.status;
+    const m = /^Paczka ([A-Z]): (zamówienie|skompletowanie|montaż)/.exec(z.nazwa); if (!m) continue;
+    (paczki[m[1]] ??= {})[m[2]] = z.status;
   }
   const trwa = s => s === 'W toku' || s === 'Do sprawdzenia';
-  return Object.entries(paczki).sort(([a], [b]) => a.localeCompare(b)).map(([litera, { kompletacja, montaz }]) => {
-    const pelna = kompletacja === 'Gotowe';
-    return { litera, stan: montaz === 'Gotowe' ? 'zlozona' : trwa(kompletacja) || trwa(montaz) ? 'trwa' : pelna ? 'pelna' : 'czeka' };
+  return Object.entries(paczki).sort(([a], [b]) => a.localeCompare(b)).map(([litera, e]) => {
+    const pelna = e.skompletowanie === 'Gotowe';
+    // Po dostawie części, a przed skompletowaniem paczka nadal jest w toku.
+    return { litera, stan: e['montaż'] === 'Gotowe' ? 'zlozona' : Object.values(e).some(trwa) || (e['zamówienie'] === 'Gotowe' && !pelna) ? 'trwa' : pelna ? 'pelna' : 'czeka' };
   });
 }
