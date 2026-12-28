@@ -13,7 +13,7 @@ Dwie strony statyczne zasilane arkuszem Google z tablicą Kanban projektu łazik
 
 ### 1. GitHub Pages
 
-Settings > Pages > Build and deployment: źródło „Deploy from a branch”, gałąź `main`, katalog `/ (root)`. Strona jest dostępna po około minucie. Do czasu podłączenia arkusza dashboard publiczny pokazuje stan zapisany w `dane/stan.json`.
+Settings > Pages > Build and deployment: źródło „Deploy from a branch”, gałąź `main`, katalog `/ (root)`. Strona jest dostępna po około minucie pod adresem https://expanserover.org (domena zapisana w pliku `CNAME`, wpisy DNS w OVHcloud). Do czasu podłączenia arkusza dashboard publiczny pokazuje stan zapisany w `dane/stan.json`.
 
 ### 2. Skrypt w arkuszu
 
