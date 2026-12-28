@@ -1,6 +1,6 @@
-# ERC Rover: dashboardy projektu
+# ExpANSe i trANSit: dashboardy projektu
 
-Dwie strony statyczne zasilane arkuszem Google z tablicą Kanban projektu łazika.
+Dwie strony statyczne zasilane arkuszem Google z tablicą Kanban projektu łazika ExpANSe (ERC-R27) i drona trANSit (ERC-R27-DRON).
 
 | Strona | Adres | Przeznaczenie |
 |---|---|---|
@@ -36,6 +36,10 @@ W tym samym menu wybierz „Włącz dzienny zapis postępu”, aby karta Histori
 ## Ekran uczelniany
 
 Otwórz dashboard publiczny w trybie pełnoekranowym (F11). Dane odświeżają się samoczynnie. Jeżeli system ma wyłączone animacje, dopisz do adresu `?ruch=1`.
+
+## Nazwy i logo
+
+Wersja konstrukcji, opiekun naukowy, adres kontaktowy i pasek partnerów są zapisane w `index.html`. Po zmianie wersji łazika należy poprawić akapit `kody`. Logo kolejnego partnera, w wersji na ciemne tło, umieszcza się w katalogu `grafika/` i dopisuje w sekcji „Partnerzy”.
 
 ## Zakres danych publicznych
 

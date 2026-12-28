@@ -1,6 +1,8 @@
 import { API_URL } from './config.js';
 import { esc, uzgodnij, postep, stanPaczek, procent, odmiana, dataPl, dniDo } from './wspolne.js';
 
+const NAZWY = { Dron: 'Dron trANSit' };      // nazwa wyświetlana zamiast nazwy podsystemu z arkusza
+const nazwa = p => NAZWY[p] || p;
 const $ = id => document.getElementById(id);
 const param = new URLSearchParams(location.search);
 const ruch = param.get('ruch') === '1' || !matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -45,7 +47,7 @@ function rysuj() {
   const stan = {};
   $('podsystemy').innerHTML = dane.podsystemy.map(n => {
     const s = stan[n] = postep(z.filter(x => x.podsystem === n));
-    return `<li data-p="${esc(n)}"><span>${esc(n)}</span><div class="pasek">${pasek(s)}</div><b>${procent(s.udzial)}</b></li>`;
+    return `<li data-p="${esc(n)}"><span>${esc(nazwa(n))}</span><div class="pasek">${pasek(s)}</div><b>${procent(s.udzial)}</b></li>`;
   }).join('');
   $('etapy').firstElementChild.innerHTML = dane.etapy.map(e => {
     const s = postep(z.filter(x => x.etap === e.id));
@@ -83,7 +85,7 @@ function strona(krok = 1) {
   nrStrony = (nrStrony + krok) % s.length; const a = s[nrStrony];
   const wstaw = () => {
     $('listaTytul').textContent = a.tytul;
-    $('listaTresc').innerHTML = a.wykres ? wykres(a.wykres) : a.paczki ? paczki(a.paczki) : '<ul>' + a.zadania.map(z => `<li>${esc(z.nazwa)}<span>${esc(z.podsystem)}${z.status === 'Gotowe' && z.zakonczono ? ', ' + dataPl(z.zakonczono, { day: 'numeric', month: 'long' }) : ''}</span></li>`).join('') + '</ul>';
+    $('listaTresc').innerHTML = a.wykres ? wykres(a.wykres) : a.paczki ? paczki(a.paczki) : '<ul>' + a.zadania.map(z => `<li>${esc(z.nazwa)}<span>${esc(nazwa(z.podsystem))}${z.status === 'Gotowe' && z.zakonczono ? ', ' + dataPl(z.zakonczono, { day: 'numeric', month: 'long' }) : ''}</span></li>`).join('') + '</ul>';
     // pozycje, które nie mieszczą się w całości, nie są pokazywane
     if (!pionowy.matches) { const dol = $('lista').getBoundingClientRect().bottom - 8; $('listaTresc').querySelectorAll('ul li').forEach(li => { if (li.getBoundingClientRect().bottom > dol) li.hidden = true; }); }
     $('lista').classList.remove('zmiana');
@@ -97,7 +99,7 @@ let nrUjecia = 0, pokazany = null;
 function podpisz() {
   document.querySelectorAll('#podsystemy li').forEach(li => li.classList.toggle('akt', li.dataset.p === pokazany));
   $('podpis').classList.toggle('jest', !!pokazany);
-  if (pokazany) { $('podpisNazwa').textContent = pokazany; $('podpisProcent').textContent = procent(postep(dane.zadania.filter(z => z.podsystem === pokazany)).udzial); }
+  if (pokazany) { $('podpisNazwa').textContent = nazwa(pokazany); $('podpisProcent').textContent = procent(postep(dane.zadania.filter(z => z.podsystem === pokazany)).udzial); }
 }
 function ujecie() {
   if (!scena || !dane) return;
@@ -107,13 +109,17 @@ async function uruchomScene() {
   try {
     const { utworzScene } = await import('./scena.js');
     scena = await utworzScene($('scena'), { ruch });
-    const kadr = () => pionowy.matches ? scena.przesun(0, .02) : scena.przesun(.06, .035);
+    const kadr = () => pionowy.matches ? scena.przesun(0, .02) : scena.przesun(.06, .06);
     kadr(); pionowy.addEventListener('change', kadr);
     if (dane) rysuj();
     if (ruch) setInterval(ujecie, UJECIE);
     window.__scena = scena;
   } catch (b) { console.error('Wizualizacja 3D niedostępna:', b); $('scena').classList.add('zapas'); }
 }
+
+// W układzie pionowym model zaczyna się pod paskiem partnerów, którego wysokość zależy od szerokości ekranu
+const polozScene = () => { const p = $('pasekPartnerow'); $('scena').style.top = pionowy.matches ? p.offsetTop + p.offsetHeight / 2 + 'px' : ''; };
+new ResizeObserver(polozScene).observe($('pasekPartnerow')); pionowy.addEventListener('change', polozScene);
 
 function zegar() {
   const t = new Date();

@@ -1,5 +1,5 @@
 /**
- * ERC Rover: połączenie arkusza Kanban z dashboardami.
+ * ExpANSe i trANSit: połączenie arkusza Kanban z dashboardami.
  *
  * doGet   zwraca dane publiczne, bez nazwisk, opisów i linków.
  * doPost  obsługuje panel kierownika. Wymaga klucza koordynatora nadanego
