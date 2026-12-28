@@ -37,17 +37,21 @@ export function dniDo(iso) {
   return Math.round((Date.UTC(r, m - 1, d) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
 }
 
-/** Stan paczek z częściami odczytany z zadań „Paczka X: zamówienie…”, „Paczka X: skompletowanie…” i „Paczka X: montaż…”. Paczki bez montażu kończą na stanie „pelna”. */
+/**
+ * Stan paczek z częściami odczytany z początku nazw zadań: „Paczka X: zamówienie…”, „druk 3D…”, „pozostałe elementy…”,
+ * „skompletowanie…” i „montaż…”. Pudełko jest pełne, gdy gotowe są wszystkie zadania kompletowania, czyli druk i pozostałe elementy.
+ */
 export function stanPaczek(zadania) {
   const paczki = {};
   for (const z of zadania) {
-    const m = /^Paczka ([A-Z]): (zamówienie|skompletowanie|montaż)/.exec(z.nazwa); if (!m) continue;
+    const m = /^Paczka ([A-Z]): (zamówienie|druk 3D|pozostałe elementy|skompletowanie|montaż)/.exec(z.nazwa); if (!m) continue;
     (paczki[m[1]] ??= {})[m[2]] = z.status;
   }
-  const trwa = s => s === 'W toku' || s === 'Do sprawdzenia';
   return Object.entries(paczki).sort(([a], [b]) => a.localeCompare(b)).map(([litera, e]) => {
-    const pelna = e.skompletowanie === 'Gotowe';
-    // Po dostawie części, a przed skompletowaniem paczka nadal jest w toku.
-    return { litera, stan: e['montaż'] === 'Gotowe' ? 'zlozona' : Object.values(e).some(trwa) || (e['zamówienie'] === 'Gotowe' && !pelna) ? 'trwa' : pelna ? 'pelna' : 'czeka' };
+    const kompletowanie = ['druk 3D', 'pozostałe elementy', 'skompletowanie'].filter(k => k in e);
+    const pelna = kompletowanie.length > 0 && kompletowanie.every(k => e[k] === 'Gotowe');
+    const trwa = Object.values(e).some(s => s === 'W toku' || s === 'Do sprawdzenia');
+    const zaczeta = Object.values(e).includes('Gotowe');
+    return { litera, stan: e['montaż'] === 'Gotowe' ? 'zlozona' : trwa || (zaczeta && !pelna) ? 'trwa' : pelna ? 'pelna' : 'czeka' };
   });
 }

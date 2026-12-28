@@ -43,7 +43,7 @@ Skrypt udostępnia bez klucza: numer, nazwę, status, podsystem, etap i punkty z
 
 Postęp jest równy sumie punktów zadań „Gotowe” podzielonej przez sumę punktów wszystkich zadań.
 
-Widok „Paczki z częściami” odczytuje stan z nazw zadań w postaci „Paczka A: zamówienie części (…)”, „Paczka A: skompletowanie (…)” i „Paczka A: montaż (…)”. Zmiana początku nazwy usuwa paczkę z widoku.
+Widok „Paczki z częściami” odczytuje stan z nazw zadań w postaci „Paczka A: zamówienie części (…)”, „Paczka A: druk 3D (…)”, „Paczka A: pozostałe elementy (…)” i „Paczka A: montaż (…)”, a dla paczek bez wydruków „Paczka F: skompletowanie (…)”. Zmiana początku nazwy usuwa paczkę z widoku.
 
 ## Praca nad kodem
 
