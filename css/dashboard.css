@@ -8,7 +8,7 @@ body{font:500 1.15rem/1.35 "Barlow Semi Condensed",system-ui,sans-serif;color:va
 main{position:relative;height:100%;padding:1.3rem 2.4rem 1rem;display:grid;grid-template:auto 1fr auto auto/1fr 31rem;gap:1.2rem 2rem;pointer-events:none}
 header{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem}
 #pasekPartnerow{flex:1;display:flex;align-items:center;justify-content:space-between;gap:1.6rem;background:var(--panel);border-radius:.9rem;padding:.4rem 1.6rem}#pasekPartnerow section{display:flex;align-items:center;gap:1.1rem}
-#pasekPartnerow img{display:block}#pasekPartnerow .kni{height:max(72px,6.6rem)}#pasekPartnerow .air{height:6.4rem}
+#pasekPartnerow img{display:block;width:auto}#pasekPartnerow .kni{height:max(72px,6.6rem)}#pasekPartnerow .air{height:6.4rem}
 #pasekPartnerow h2,#pasekPartnerow dt{font-size:1.15rem;font-weight:500;line-height:1.2;color:var(--cichy)}
 #pasekPartnerow dl{display:grid;gap:.5rem}#pasekPartnerow dd{margin:0;font-size:1.4rem;font-weight:600;line-height:1.2}
 #pasekPartnerow a{color:inherit;text-decoration-color:var(--rdza);text-underline-offset:.2em;pointer-events:auto}
@@ -57,9 +57,13 @@ footer{grid-column:1/3;display:flex;justify-content:space-between;gap:2rem;color
   html{font-size:15px}body{height:auto;overflow:auto}
   #scena,#scena canvas{position:absolute;height:74vh}#scena{bottom:auto;touch-action:pan-y}#scena canvas{touch-action:pan-y!important}
   main{display:flex;flex-direction:column;height:auto;padding:1rem;gap:1rem}
-  header{flex-wrap:wrap;gap:.6rem 1rem}h1 img{height:4.2rem}#zegar b{font-size:1.6rem}#zegar span{font-size:1rem}#pasekPartnerow{order:3;flex:1 1 100%;flex-wrap:wrap;justify-content:flex-start;gap:1rem 2rem;padding:1rem}#pasekPartnerow .kni{height:72px}#komunikat{order:4;font-size:1.2rem;text-align:left}
+  header{flex-wrap:wrap;gap:.6rem 1rem}h1 img{height:4.2rem}#zegar b{font-size:1.6rem}#zegar span{font-size:1rem}#pasekPartnerow{order:3;flex:1 1 100%;flex-wrap:wrap;justify-content:flex-start;gap:1rem 2rem;padding:1rem}#pasekPartnerow .kni{height:72px}#pasekPartnerow .air{height:4.8rem}#pasekPartnerow dl{flex:1 1 16rem}#komunikat{order:4;font-size:1.2rem;text-align:left}
   #podpis{position:static;transform:none;align-self:center;font-size:1.2rem;margin-top:2vh}
   #glowny{align-self:stretch;order:2;margin-top:38vh;max-width:none}#procent{font-size:6rem}
   aside{order:3}#etapy{order:4}#etapy ol{grid-template-columns:repeat(2,1fr)}footer{order:5;flex-direction:column;gap:.2rem}
+}
+@media(max-width:380px){
+  html{font-size:14px}h1 img{height:3.6rem}#zegar b{font-size:1.4rem}#zegar span{font-size:.9rem}
+  aside>section,#etapy{padding:1rem}#podsystemy li{grid-template-columns:10.6rem 1fr 2.4rem;gap:0 .6rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

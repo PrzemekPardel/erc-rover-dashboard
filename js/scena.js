@@ -176,8 +176,8 @@ export async function utworzScene(el, { ruch = true } = {}) {
   const grunt = teren(); scena.add(grunt);
 
   const [gltf, czesci] = await Promise.all([
-    new GLTFLoader().loadAsync(new URL('../model/lazik.glb', import.meta.url).href),
-    fetch(new URL('../model/czesci.json', import.meta.url)).then(r => r.json())
+    new GLTFLoader().loadAsync(new URL('../model/lazik.glb?v=bddc02d4', import.meta.url).href),
+    fetch(new URL('../model/czesci.json?v=bddc02d4', import.meta.url)).then(r => r.json())
   ]);
   const m = zbudujLazik(gltf, czesci); scena.add(m.lazik);
 

@@ -1,5 +1,5 @@
-import { API_URL } from './config.js';
-import { esc, uzgodnij, postep, stanPaczek, procent, odmiana, dataPl, dniDo } from './wspolne.js';
+import { API_URL } from './config.js?v=bddc02d4';
+import { esc, uzgodnij, postep, stanPaczek, procent, odmiana, dataPl, dniDo } from './wspolne.js?v=bddc02d4';
 
 const NAZWY = { Dron: 'Dron trANSit' };      // nazwa wyświetlana zamiast nazwy podsystemu z arkusza
 const nazwa = p => NAZWY[p] || p;
@@ -107,7 +107,7 @@ function ujecie() {
 }
 async function uruchomScene() {
   try {
-    const { utworzScene } = await import('./scena.js');
+    const { utworzScene } = await import('./scena.js?v=bddc02d4');
     scena = await utworzScene($('scena'), { ruch });
     const kadr = () => pionowy.matches ? scena.przesun(0, .02) : scena.przesun(.06, .06);
     kadr(); pionowy.addEventListener('change', kadr);
@@ -118,7 +118,7 @@ async function uruchomScene() {
 }
 
 // W układzie pionowym model zaczyna się pod paskiem partnerów, którego wysokość zależy od szerokości ekranu
-const polozScene = () => { const p = $('pasekPartnerow'); $('scena').style.top = pionowy.matches ? p.offsetTop + p.offsetHeight / 2 + 'px' : ''; };
+const polozScene = () => { const p = $('pasekPartnerow'); $('scena').style.top = pionowy.matches ? p.offsetTop + p.offsetHeight - 40 + 'px' : ''; };
 new ResizeObserver(polozScene).observe($('pasekPartnerow')); pionowy.addEventListener('change', polozScene);
 
 function zegar() {

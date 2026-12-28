@@ -1,5 +1,5 @@
-import { API_URL } from './config.js';
-import { STATUSY, uzgodnij, esc, suma, postep, procent, odmiana, dataPl } from './wspolne.js';
+import { API_URL } from './config.js?v=bddc02d4';
+import { STATUSY, uzgodnij, esc, suma, postep, procent, odmiana, dataPl } from './wspolne.js?v=bddc02d4';
 
 const $ = id => document.getElementById(id);
 const PRIORYTETY = ['Wysoki', 'Średni', 'Niski'];
