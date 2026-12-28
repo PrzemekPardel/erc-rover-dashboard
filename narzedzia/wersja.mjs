@@ -7,12 +7,12 @@ import { createHash } from 'node:crypto';
 const kat = new URL('../', import.meta.url), tekst = f => readFileSync(new URL(f, kat), 'utf8');
 const pliki = (d, r) => readdirSync(new URL(d + '/', kat)).filter(f => r.test(f)).sort().map(f => `${d}/${f}`);
 const STRONY = ['index.html', 'kierownik/index.html', ...pliki('js', /\.js$/)];
-const ADRES = /(["'](?:\.\.?\/)*(?:(?:css|js|grafika|model)\/)?[\w-]+\.(?:css|js|svg|glb|json))(?:\?v=\w+)?(?=["'])/g;
+const ADRES = /(["'](?:\.\.?\/)*(?:(?:css|js|grafika|model)\/)?[\w-]+\.(?:css|js|svg|png|glb|json))(?:\?v=\w+)?(?=["'])/g;
 const POMIN = /favicon|dane\/|vendor\//;
 
 const skrot = createHash('sha256');
-for (const f of [...pliki('css', /\.css$/), ...pliki('js', /\.js$/), ...pliki('grafika', /\.svg$/), ...pliki('model', /\.(glb|json)$/)])
-  skrot.update(/\.glb$/.test(f) ? readFileSync(new URL(f, kat)) : tekst(f).replace(/\?v=\w+/g, ''));
+for (const f of [...pliki('css', /\.css$/), ...pliki('js', /\.js$/), ...pliki('grafika', /\.(svg|png)$/), ...pliki('model', /\.(glb|json)$/)])
+  skrot.update(/\.(glb|png)$/.test(f) ? readFileSync(new URL(f, kat)) : tekst(f).replace(/\?v=\w+/g, ''));
 const v = skrot.digest('hex').slice(0, 8);
 
 let nieaktualne = 0;

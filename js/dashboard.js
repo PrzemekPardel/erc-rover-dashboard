@@ -1,5 +1,5 @@
-import { API_URL } from './config.js?v=3a03c6a4';
-import { esc, uzgodnij, postep, stanPaczek, procent, odmiana, dataPl, dniDo } from './wspolne.js?v=3a03c6a4';
+import { API_URL } from './config.js?v=ced9276f';
+import { esc, uzgodnij, postep, stanPaczek, procent, odmiana, dataPl, dniDo } from './wspolne.js?v=ced9276f';
 
 const NAZWY = { Dron: 'Dron trANSit' };      // nazwa wyświetlana zamiast nazwy podsystemu z arkusza
 const nazwa = p => NAZWY[p] || p;
@@ -107,7 +107,7 @@ function ujecie() {
 }
 async function uruchomScene() {
   try {
-    const { utworzScene } = await import('./scena.js?v=3a03c6a4');
+    const { utworzScene } = await import('./scena.js?v=ced9276f');
     scena = await utworzScene($('scena'), { ruch });
     const kadr = () => pionowy.matches ? scena.przesun(0, .02) : scena.przesun(.06, .06);
     kadr(); pionowy.addEventListener('change', kadr);
