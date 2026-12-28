@@ -1,5 +1,5 @@
-import { API_URL } from './config.js?v=bddc02d4';
-import { esc, uzgodnij, postep, stanPaczek, procent, odmiana, dataPl, dniDo } from './wspolne.js?v=bddc02d4';
+import { API_URL } from './config.js?v=3a03c6a4';
+import { esc, uzgodnij, postep, stanPaczek, procent, odmiana, dataPl, dniDo } from './wspolne.js?v=3a03c6a4';
 
 const NAZWY = { Dron: 'Dron trANSit' };      // nazwa wyświetlana zamiast nazwy podsystemu z arkusza
 const nazwa = p => NAZWY[p] || p;
@@ -107,7 +107,7 @@ function ujecie() {
 }
 async function uruchomScene() {
   try {
-    const { utworzScene } = await import('./scena.js?v=bddc02d4');
+    const { utworzScene } = await import('./scena.js?v=3a03c6a4');
     scena = await utworzScene($('scena'), { ruch });
     const kadr = () => pionowy.matches ? scena.przesun(0, .02) : scena.przesun(.06, .06);
     kadr(); pionowy.addEventListener('change', kadr);
@@ -117,9 +117,18 @@ async function uruchomScene() {
   } catch (b) { console.error('Wizualizacja 3D niedostępna:', b); $('scena').classList.add('zapas'); }
 }
 
-// W układzie pionowym model zaczyna się pod paskiem partnerów, którego wysokość zależy od szerokości ekranu
-const polozScene = () => { const p = $('pasekPartnerow'); $('scena').style.top = pionowy.matches ? p.offsetTop + p.offsetHeight - 40 + 'px' : ''; };
-new ResizeObserver(polozScene).observe($('pasekPartnerow')); pionowy.addEventListener('change', polozScene);
+// Logotypy partnerów: zestaw powtórzony tyle razy, aby taśma przesuwała się bez przerwy na każdej szerokości
+const PREDKOSC_LOGO = 45;      // px/s
+function ulozLogotypy() {
+  if (!ruch) return;
+  const t = $('logotypy').firstElementChild, wzor = t.firstElementChild; t.classList.add('ruch');
+  const w = wzor.offsetWidth; if (!w) return;
+  const n = 2 * Math.ceil($('logotypy').clientWidth / w);
+  while (t.children.length > n) t.lastElementChild.remove();
+  while (t.children.length < n) { const k = wzor.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.querySelectorAll('img').forEach(o => { o.alt = ''; }); t.append(k); }
+  t.style.setProperty('--czas', n / 2 * w / PREDKOSC_LOGO + 's');
+}
+const obserwator = new ResizeObserver(ulozLogotypy); obserwator.observe($('logotypy')); obserwator.observe($('logotypy').firstElementChild.firstElementChild);
 
 function zegar() {
   const t = new Date();

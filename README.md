@@ -39,7 +39,7 @@ Otwórz dashboard publiczny w trybie pełnoekranowym (F11). Dane odświeżają s
 
 ## Nazwy i logo
 
-Wersja konstrukcji, opiekun naukowy, adres kontaktowy i pasek partnerów są zapisane w `index.html`. Po zmianie wersji łazika należy poprawić akapit `kody`. Logo kolejnego partnera, w wersji na ciemne tło, umieszcza się w katalogu `grafika/` i dopisuje w sekcji „Partnerzy”.
+Wersja konstrukcji, opiekun naukowy, adres kontaktowy i logotypy partnerów są zapisane w `index.html`. Po zmianie wersji łazika należy poprawić akapit `kody`. Logo kolejnego partnera, w wersji na ciemne tło, umieszcza się w katalogu `grafika/` i dopisuje w elemencie `logotypy`, a pasek sam powiela zestaw i się przesuwa.
 
 ## Zakres danych publicznych
 

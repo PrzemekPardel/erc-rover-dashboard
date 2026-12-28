@@ -12,26 +12,19 @@
 <link rel="icon" href="grafika/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="grafika/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="grafika/favicon-180.png">
-<link rel="stylesheet" href="css/fonty.css?v=bddc02d4">
-<link rel="stylesheet" href="css/dashboard.css?v=bddc02d4">
+<link rel="stylesheet" href="css/fonty.css?v=3a03c6a4">
+<link rel="stylesheet" href="css/dashboard.css?v=3a03c6a4">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 </head>
 <body>
 <div id="scena" aria-hidden="true"></div>
 <main>
   <header>
-    <h1><img src="grafika/logo_ciemne_tlo.svg?v=bddc02d4" alt="ExpANSe"></h1>
-    <div id="pasekPartnerow">
-      <img class="kni" src="grafika/kni_ciemne_tlo.svg?v=bddc02d4" width="220" height="72" alt="Koło Naukowe Informatyków, ANS w Nowym Sączu">
-      <section aria-labelledby="tytulPartnerzy">
-        <h2 id="tytulPartnerzy">Partnerzy</h2>
-        <img class="air" src="grafika/ans_air_ciemne_tlo.svg?v=bddc02d4" width="125" height="72" alt="ANS AIR Team, Applied Intelligence Research">
-      </section>
-      <dl>
-        <div><dt>Opiekun naukowy</dt><dd>dr inż. Przemysław Wiktor Pardel</dd></div>
-        <div><dt>Chcesz wesprzeć projekt? Napisz do nas</dt><dd><a href="mailto:ppardel@ans-ns.edu.pl">ppardel@ans-ns.edu.pl</a></dd></div>
-      </dl>
-    </div>
+    <h1><img src="grafika/logo_ciemne_tlo.svg?v=3a03c6a4" alt="ExpANSe"></h1>
+    <div id="logotypy" role="group" aria-label="Partnerzy projektu"><div class="tasma"><div class="zestaw">
+      <img class="kni" src="grafika/kni_ciemne_tlo.svg?v=3a03c6a4" width="220" height="72" alt="Koło Naukowe Informatyków, ANS w Nowym Sączu">
+      <img class="air" src="grafika/ans_air_ciemne_tlo.svg?v=3a03c6a4" width="125" height="72" alt="ANS AIR Team, Applied Intelligence Research">
+    </div></div></div>
     <div id="zegar"><b id="godzina"></b><span id="dzien"></span></div>
     <p id="komunikat" hidden></p>
   </header>
@@ -60,8 +53,13 @@
   </aside>
 
   <section id="etapy" aria-label="Etapy projektu"><ol></ol></section>
-  <footer><span id="zrodlo"></span><span>Koło Naukowe Informatyków, Akademia Nauk Stosowanych w Nowym Sączu</span></footer>
+  <footer>
+    <span>Opiekun naukowy: <b>dr inż. Przemysław Wiktor Pardel</b></span>
+    <span>Chcesz wesprzeć projekt? Napisz: <a href="mailto:ppardel@ans-ns.edu.pl">ppardel@ans-ns.edu.pl</a></span>
+    <span>Koło Naukowe Informatyków, Akademia Nauk Stosowanych w Nowym Sączu</span>
+    <span id="zrodlo"></span>
+  </footer>
 </main>
-<script type="module" src="js/dashboard.js?v=bddc02d4"></script>
+<script type="module" src="js/dashboard.js?v=3a03c6a4"></script>
 </body>
 </html>
