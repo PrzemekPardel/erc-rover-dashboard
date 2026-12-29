@@ -33,6 +33,10 @@ Odśwież arkusz. W menu Kanban wybierz „Dodaj koordynatora”, wpisz osobę i
 
 W tym samym menu wybierz „Włącz dzienny zapis postępu”, aby karta Historia była uzupełniana codziennie.
 
+## Kapitanowie i kroki
+
+Karta Kapitanowie zawiera role, ich zakres i przypięte osoby. Kolumna Kapitan w karcie Zadania wskazuje, kto opiekuje się zadaniem, a kolumna Krok numeruje zadania każdego kapitana według kolumny Kolejność. Widok Kapitanowie w panelu pokazuje krok na teraz, dwa następne i całą drogę. Krok na teraz to pierwszy niewykonany, który na nic nie czeka.
+
 ## Ekran uczelniany
 
 Otwórz dashboard publiczny w trybie pełnoekranowym (F11). Dane odświeżają się samoczynnie. Jeżeli system ma wyłączone animacje, dopisz do adresu `?ruch=1`.

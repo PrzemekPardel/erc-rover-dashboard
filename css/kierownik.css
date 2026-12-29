@@ -28,7 +28,7 @@ nav button[aria-current]{color:#fff;border-bottom-color:#ff6a3a}nav button:hover
 #podsumowanie{margin-left:auto;color:#ded8d1}
 #wyloguj{background:none;color:#fff;border-color:#6d6964}
 #filtry{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 18px}
-#filtry input[type=search]{width:220px}#filtry select{width:auto;max-width:215px}.odstep{flex:1}
+#filtry input[type=search]{width:170px}#filtry select{width:auto;max-width:178px}.odstep{flex:1}
 #widok{flex:1;min-height:0;overflow:auto;padding:0 18px 18px;outline:0}
 /* tablica */
 .tablica{display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:12px;height:100%}
@@ -58,6 +58,18 @@ tr.wybrane td{background:#fdeee7}td.l,th.l{text-align:right;font-variant-numeric
 .osoba,.formularz{background:var(--karta);border-radius:11px;padding:15px 17px}
 .osoba h2,.formularz h2{font-size:19px;font-weight:600}.osoba ul{list-style:none;padding:0;margin-top:9px}.osoba li{padding:5px 0;border-top:1px solid var(--linia)}.osoba li button{border:0;background:none;padding:0;min-height:0;text-align:left}.osoba li button:hover{text-decoration:underline}
 .formularz{display:grid;gap:14px;max-width:760px;margin-bottom:14px}.siatka{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:13px}
+/* kapitanowie */
+.role{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:16px 0}
+.role button{display:grid;text-align:left;padding:9px 12px;border-color:transparent;font-size:15px;color:var(--cichy)}.role b{color:var(--grafit);font-size:17px;font-weight:600}
+.role button[aria-current]{background:var(--grafit);color:#ded8d1}.role button[aria-current] b{color:#fff}
+.kapitan{max-width:1000px;margin:0 auto}.opisRoli{display:flex;gap:24px;align-items:end;justify-content:space-between;margin:10px 0 16px}.opisRoli h2{font-size:32px;font-weight:600;line-height:1.1}.opisRoli p{font-size:18px;color:var(--cichy)}.opisRoli label{flex:0 0 250px}
+.teraz{background:var(--karta);border-radius:14px;padding:22px 26px;display:grid;gap:12px;font-size:19px;line-height:1.45;border:2px solid var(--rdza)}.teraz h3{font-size:30px;line-height:1.15;font-weight:600}
+.nr{color:var(--rdza);font-weight:700}.teraz .cichy{font-size:17px}.czeka{color:#6b4b00;background:#fff0c2;border-radius:7px;padding:5px 10px;font-size:16px}
+.linki{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:17px}.linki button{margin-left:auto}
+.dalejTytul{font-size:21px;font-weight:600;margin:24px 0 9px}.dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dalej article{background:var(--karta);border-radius:11px;padding:15px 18px;display:grid;gap:6px;align-content:start}.dalej h3{font-size:20px;line-height:1.25}
+.kapitan .link{border:0;background:none;padding:0;min-height:0;text-align:left;font-weight:600}.kapitan .link:hover{text-decoration:underline}
+.droga{list-style:none;padding:4px 18px 14px;background:var(--karta);border-radius:11px}.droga li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:8px 0;border-top:1px solid var(--linia);align-items:baseline}.droga .etap{display:block;font-weight:700;border:0;padding:18px 0 7px}
+.numer{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.biezacy .numer,.biezacy .link{color:var(--rdza)}.zrobiony .link{color:var(--cichy);text-decoration:line-through}
 /* okno zadania */
 dialog{border:0;padding:0;margin:0 0 0 auto;height:100%;max-height:none;width:min(620px,100%);max-width:none;background:var(--karta);box-shadow:-8px 0 30px rgba(23,25,28,.3)}
 dialog::backdrop{background:rgba(23,25,28,.45)}
@@ -70,4 +82,4 @@ fieldset{border:0;padding:0}legend{font-weight:600;padding:0}
 #powiadomienia{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:grid;gap:8px;z-index:9}
 #powiadomienia div{background:var(--grafit);color:#fff;border-radius:9px;padding:11px 19px;font-weight:600}#powiadomienia .zle{background:var(--zly)}
 .zapis{cursor:progress}.zapis #widok{opacity:.75}
-@media(max-width:1000px){#panel{height:auto}#panel>header{flex-wrap:wrap;padding:6px 14px;gap:6px 14px}nav{order:5;width:100%;overflow-x:auto}nav button{padding:8px 12px}#filtry{padding:12px 14px}#filtry input[type=search],#filtry select{width:100%;max-width:none}#widok{padding:0 14px 14px;overflow-x:auto}.tablica{grid-template-columns:repeat(5,82vw);height:auto;min-height:60vh}.kolumna ol{overflow:visible}#podsumowanie{margin-left:0}}
+@media(max-width:1000px){#panel{height:auto}#panel>header{flex-wrap:wrap;padding:6px 14px;gap:6px 14px}nav{order:5;width:100%;overflow-x:auto}nav button{padding:8px 12px}#filtry{padding:12px 14px}#filtry input[type=search],#filtry select{width:100%;max-width:none}#widok{padding:0 14px 14px;overflow-x:auto}.tablica{grid-template-columns:repeat(5,82vw);height:auto;min-height:60vh}.kolumna ol{overflow:visible}#podsumowanie{margin-left:0}.role{display:flex;overflow-x:auto;padding:12px 0}.role button{flex:0 0 165px}.opisRoli{display:grid;gap:12px}.teraz{padding:17px 18px;font-size:18px}.teraz h3{font-size:25px}.dalej{grid-template-columns:1fr}.linki button{margin-left:0}}

@@ -5,13 +5,13 @@
  * doPost  obsługuje panel kierownika. Wymaga klucza koordynatora nadanego
  *         w arkuszu: menu Kanban > Dodaj koordynatora.
  */
-const KARTY = { zadania: 'Zadania', zespol: 'Zespół', etapy: 'Etapy', ustawienia: 'Ustawienia', dziennik: 'Dziennik', historia: 'Historia' };
+const KARTY = { zadania: 'Zadania', zespol: 'Zespół', etapy: 'Etapy', ustawienia: 'Ustawienia', dziennik: 'Dziennik', historia: 'Historia', kapitanowie: 'Kapitanowie' };
 const STATUSY = ['Backlog', 'Do zrobienia', 'W toku', 'Do sprawdzenia', 'Gotowe'];
 const PRIORYTETY = ['Wysoki', 'Średni', 'Niski'];
 const POLA = {
   nazwa: 'Zadanie', status: 'Status', priorytet: 'Priorytet', wykonawca: 'Wykonawca', termin: 'Termin', podsystem: 'Podsystem',
   etap: 'Etap', punkty: 'Punkty', poprzedniki: 'Poprzedniki', opis: 'Opis', kryterium: 'Kryterium odbioru',
-  kompetencje: 'Kompetencje', kolejnosc: 'Kolejność', uwagi: 'Uwagi'
+  kompetencje: 'Kompetencje', kolejnosc: 'Kolejność', uwagi: 'Uwagi', kapitan: 'Kapitan'
 };
 const USTAWIENIA = { limitWToku: 'Limit: W toku', limitSprawdzenie: 'Limit: Do sprawdzenia', limitOsoba: 'Limit na osobę', dataZawodow: 'Data zawodów', komunikat: 'Komunikat na dashboard' };
 
@@ -124,9 +124,11 @@ function zadanie_(w, nagl) {
     poprzedniki: String(w['Poprzedniki'] || '').split(/[\s,;]+/).filter(String),
     opis: String(w['Opis'] || ''), kryterium: String(w['Kryterium odbioru'] || ''), kompetencje: String(w['Kompetencje'] || ''),
     zasoby: [1, 2, 3].map(n => { const k = nagl.indexOf('Zasób ' + n); return k < 0 ? null : link_(w._formuly[k], w['Zasób ' + n]); }).filter(Boolean),
-    rozpoczeto: data_(w['Rozpoczęto']), zakonczono: data_(w['Zakończono']), kolejnosc: Number(w['Kolejność']) || 0, uwagi: String(w['Uwagi'] || '')
+    rozpoczeto: data_(w['Rozpoczęto']), zakonczono: data_(w['Zakończono']), kolejnosc: Number(w['Kolejność']) || 0, uwagi: String(w['Uwagi'] || ''),
+    kapitan: String(w['Kapitan'] || '')
   };
   z.wersja = skrot_(JSON.stringify(z)).slice(0, 16);
+  z.krok = Number(w['Krok']) || 0; // liczony w arkuszu, zmienia się także po edycji innych zadań, więc nie wchodzi do wersji
   return z;
 }
 
@@ -137,6 +139,11 @@ function ustawienia_() {
     o[k] = k === 'dataZawodow' ? data_(v) : k === 'komunikat' ? String(v || '') : Number(v) || 0;
   });
   return o;
+}
+
+/** Role kapitanów z karty Kapitanowie: nazwa, zakres i przypięta osoba. */
+function kapitanowie_() {
+  return tabela_(KARTY.kapitanowie).wiersze.map(w => ({ nazwa: String(w['Kapitan']), osoba: String(w['Osoba'] || ''), zakres: String(w['Zakres'] || '') }));
 }
 
 function dane_(publiczne) {
@@ -152,6 +159,7 @@ function dane_(publiczne) {
     wynik.ustawienia = u;
     wynik.zadania = zadania;
     wynik.zespol = tabela_(KARTY.zespol).wiersze.map(w => ({ nazwa: String(w['Imię i nazwisko']), rola: String(w['Rola'] || ''), kompetencje: String(w['Kompetencje'] || '') }));
+    wynik.kapitanowie = kapitanowie_();
   }
   return wynik;
 }
@@ -177,6 +185,7 @@ function wartosc_(pole, v, kontekst) {
     case 'podsystem': return zListy_(v, Object.keys(kontekst.skroty), 'podsystem');
     case 'etap': return zListy_(v, kontekst.etapy, 'etap');
     case 'wykonawca': return v ? zListy_(v, kontekst.osoby, 'wykonawca') : '';
+    case 'kapitan': return v ? zListy_(v, kontekst.kapitanowie, 'kapitan') : '';
     case 'termin': return dataZapis_(v);
     case 'punkty': case 'kolejnosc': {
       const n = Number(v);
@@ -232,7 +241,8 @@ function kontekst_(t) {
   return {
     ids: Object.keys(mapa), mapa: mapa, skroty: skroty_(),
     etapy: tabela_(KARTY.etapy).wiersze.map(w => String(w['Etap'])),
-    osoby: tabela_(KARTY.zespol).wiersze.map(w => String(w['Imię i nazwisko']))
+    osoby: tabela_(KARTY.zespol).wiersze.map(w => String(w['Imię i nazwisko'])),
+    kapitanowie: kapitanowie_().map(x => x.nazwa)
   };
 }
 
@@ -264,12 +274,20 @@ function zmien_(kto, dane) {
   });
 }
 
+/** Kapitan, który ma najwięcej zadań w danym podsystemie. */
+function kapitanPodsystemu_(t, podsystem) {
+  const n = {};
+  t.wiersze.forEach(w => { const k = String(w['Kapitan'] || ''); if (k && String(w['Podsystem']) === podsystem) n[k] = (n[k] || 0) + 1; });
+  return Object.keys(n).sort((a, b) => n[b] - n[a])[0] || '';
+}
+
 function dodaj_(kto, dane) {
   const t = tabela_(KARTY.zadania), k = kontekst_(t), pola = Object.assign({ status: 'Backlog', priorytet: 'Średni', punkty: 1 }, dane.pola);
   ['nazwa', 'podsystem', 'etap'].forEach(p => { if (!pola[p]) throw new Error('Brak pola: ' + POLA[p]); });
   const skrot = k.skroty[zListy_(pola.podsystem, Object.keys(k.skroty), 'podsystem')];
   const nr = k.ids.filter(i => i.indexOf(skrot + '-') === 0).reduce((m, i) => Math.max(m, Number(i.slice(skrot.length + 1)) || 0), 0) + 1;
   const id = skrot + '-' + ('0' + nr).slice(-2);
+  if (!pola.kapitan) pola.kapitan = kapitanPodsystemu_(t, pola.podsystem);
   if (!('kolejnosc' in pola)) pola.kolejnosc = t.wiersze.reduce((m, w) => Math.max(m, Number(w['Kolejność']) || 0), 0) + 10;
   const zapis = {};
   Object.keys(pola).forEach(p => { if (POLA[p]) zapis[p] = wartosc_(p, pola[p], k); });
@@ -292,6 +310,16 @@ function dodajOsobe_(kto, dane) {
   const wiersz = t.wiersze.length ? t.wiersze[t.wiersze.length - 1]._wiersz + 1 : 2;
   t.arkusz.getRange(wiersz, 1, 1, 3).setValues([[nazwa, tekst_(dane.rola, 80), tekst_(dane.kompetencje, 200)]]);
   dziennik_(kto, '', 'Zespół', '', nazwa);
+}
+
+/** Przypina osobę z karty Zespół do roli kapitana albo usuwa przypięcie, gdy osoba jest pusta. */
+function przypnijKapitana_(kto, dane) {
+  const t = tabela_(KARTY.kapitanowie), w = t.wiersze.filter(x => String(x['Kapitan']) === dane.kapitan)[0], osoba = String(dane.osoba || '');
+  if (!w) throw new Error('Nie ma roli: ' + dane.kapitan);
+  if (osoba) zListy_(osoba, tabela_(KARTY.zespol).wiersze.map(x => String(x['Imię i nazwisko'])), 'osoba');
+  if (String(w['Osoba'] || '') === osoba) return;
+  t.arkusz.getRange(w._wiersz, t.nagl.indexOf('Osoba') + 1).setValue(osoba);
+  dziennik_(kto, '', dane.kapitan, w['Osoba'], osoba);
 }
 
 function zmienUstawienia_(kto, dane) {
@@ -371,6 +399,7 @@ function doPost(e) {
       if (dane.akcja === 'zmien') zmien_(kto, dane);
       else if (dane.akcja === 'dodaj') nowe = dodaj_(kto, dane);
       else if (dane.akcja === 'dodajOsobe') dodajOsobe_(kto, dane);
+      else if (dane.akcja === 'kapitan') przypnijKapitana_(kto, dane);
       else if (dane.akcja === 'ustawienia') zmienUstawienia_(kto, dane);
       else return json_({ ok: false, blad: 'Nieznana operacja' });
       zapiszHistorie();

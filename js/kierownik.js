@@ -1,10 +1,10 @@
-import { API_URL } from './config.js?v=ced9276f';
-import { STATUSY, uzgodnij, esc, suma, postep, procent, odmiana, dataPl } from './wspolne.js?v=ced9276f';
+import { API_URL } from './config.js?v=d631e91a';
+import { STATUSY, uzgodnij, krokiKapitana, krokTeraz, zrobione, esc, suma, postep, procent, odmiana, dataPl } from './wspolne.js?v=d631e91a';
 
 const $ = id => document.getElementById(id);
 const PRIORYTETY = ['Wysoki', 'Średni', 'Niski'];
 const ADRES = /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[\w-]+\/exec$/;
-let dane = null, widok = 'tablica', wybrane = new Set(), sort = { pole: 'kolejnosc', kier: 1 }, zajete = 0;
+let dane = null, widok = 'tablica', kapitan = '', wybrane = new Set(), sort = { pole: 'kolejnosc', kier: 1 }, zajete = 0;
 
 // ---------------------------------------------------------------- połączenie z arkuszem
 
@@ -69,12 +69,15 @@ const dzis = () => { const t = new Date(); return new Date(t - t.getTimezoneOffs
 const poTerminie = z => z.termin && z.termin < dzis() && z.status !== 'Gotowe';
 const opcje = (lista, w, pusty) => (pusty !== undefined ? `<option value="">${esc(pusty)}</option>` : '') + lista.map(x => { const [v, t] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(v)}"${v === w ? ' selected' : ''}>${esc(t)}</option>`; }).join('');
 const osoby = z => { const l = dane.zespol.map(o => o.nazwa); return z?.wykonawca && !l.includes(z.wykonawca) ? [...l, z.wykonawca] : l; };
+const kapitanowie = () => dane.kapitanowie || []; // starsza wersja skryptu nie zwraca ról
+const SEKCJE = { 'Kapitan Kuźni': 'Kuźnia', 'Kapitan Iskry': 'Iskra', 'Kapitan Autopilota': 'Autopilot', 'Kapitan Skrzydeł': 'Skrzydła', 'Kapitan Odkryć': 'Odkrycia', 'Kapitan Rozgłosu': 'Rozgłos' };
+const krotko = n => SEKCJE[n] || n;
 const wToku = o => dane.zadania.filter(z => z.wykonawca === o && z.status === 'W toku').length;
 
 function filtruj() {
-  const q = $('szukaj').value.trim().toLowerCase(), p = $('fPodsystem').value, e = $('fEtap').value, o = $('fOsoba').value, g = $('fGotowe').checked;
+  const q = $('szukaj').value.trim().toLowerCase(), p = $('fPodsystem').value, e = $('fEtap').value, o = $('fOsoba').value, k = $('fKapitan').value, g = $('fGotowe').checked;
   return dane.zadania.filter(z => (!q || `${z.id} ${z.nazwa} ${z.opis} ${z.kompetencje}`.toLowerCase().includes(q)) && (!p || z.podsystem === p) && (!e || z.etap === e)
-    && (!o || (o === '-' ? !z.wykonawca : z.wykonawca === o)) && (!g || (z.status !== 'Gotowe' && !czekaNa(z).length)));
+    && (!k || z.kapitan === k) && (!o || (o === '-' ? !z.wykonawca : z.wykonawca === o)) && (!g || (z.status !== 'Gotowe' && !czekaNa(z).length)));
 }
 
 // ---------------------------------------------------------------- widoki
@@ -83,11 +86,11 @@ function rysuj() {
   const p = postep(dane.zadania), s = $('widok').scrollTop, kol = [...document.querySelectorAll('.kolumna ol')].map(o => o.scrollTop);
   $('podsumowanie').textContent = `Postęp ${procent(p.udzial, 1)}, ${dane.zadania.filter(z => z.status === 'Gotowe').length} z ${p.liczba} zadań`;
   $('wyloguj').textContent = 'Wyloguj: ' + dane.kto;
-  for (const [id, l, t] of [['fPodsystem', dane.podsystemy, 'Wszystkie podsystemy'], ['fEtap', dane.etapy.map(e => [e.id, e.id + ' ' + e.nazwa]), 'Wszystkie etapy'], ['fOsoba', [['-', 'Bez wykonawcy'], ...osoby()], 'Wszyscy wykonawcy']]) $(id).innerHTML = opcje(l, $(id).value, t);
+  for (const [id, l, t] of [['fPodsystem', dane.podsystemy, 'Wszystkie podsystemy'], ['fEtap', dane.etapy.map(e => [e.id, e.id + ' ' + e.nazwa]), 'Wszystkie etapy'], ['fKapitan', kapitanowie().map(k => k.nazwa), 'Wszyscy kapitanowie'], ['fOsoba', [['-', 'Bez wykonawcy'], ...osoby()], 'Wszyscy wykonawcy']]) $(id).innerHTML = opcje(l, $(id).value, t);
   document.querySelectorAll('nav button').forEach(b => b.dataset.widok === widok ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  $('filtry').hidden = widok === 'ustawienia';
-  $('wyczysc').hidden = !($('szukaj').value || $('fPodsystem').value || $('fEtap').value || $('fOsoba').value || $('fGotowe').checked);
-  ({ tablica: rysujTablice, backlog: rysujBacklog, zespol: rysujZespol, ustawienia: rysujUstawienia })[widok]();
+  $('filtry').hidden = widok === 'ustawienia' || widok === 'kapitanowie'; $('fKapitan').hidden = !kapitanowie().length;
+  $('wyczysc').hidden = !($('szukaj').value || $('fPodsystem').value || $('fEtap').value || $('fKapitan').value || $('fOsoba').value || $('fGotowe').checked);
+  ({ kapitanowie: rysujKapitanow, tablica: rysujTablice, backlog: rysujBacklog, zespol: rysujZespol, ustawienia: rysujUstawienia })[widok]();
   $('widok').scrollTop = s; document.querySelectorAll('.kolumna ol').forEach((o, i) => { o.scrollTop = kol[i] || 0; });
 }
 
@@ -95,7 +98,7 @@ function kartaHtml(z) {
   const c = czekaNa(z), stany = [];
   if (z.termin && z.status !== 'Gotowe') stany.push(`<div class="stan${poTerminie(z) ? ' zly' : ''}">${poTerminie(z) ? 'Po terminie: ' : 'Termin: '}${dataPl(z.termin, { day: 'numeric', month: 'short' })}</div>`);
   if (c.length && z.status !== 'Gotowe') stany.push(`<div class="stan">Czeka na ${c.join(', ')}</div>`);
-  return `<li class="zadanie" draggable="true" data-id="${esc(z.id)}"><div class="gora"><b>${esc(z.id)}</b><span>${esc(z.podsystem)}</span><span${z.priorytet === 'Wysoki' ? ' class="wysoki"' : ''}>${z.priorytet === 'Wysoki' ? 'pilne, ' : ''}${z.punkty} pkt</span></div>
+  return `<li class="zadanie" draggable="true" data-id="${esc(z.id)}"><div class="gora"><b>${esc(z.id)}</b><span>${z.kapitan ? `${esc(krotko(z.kapitan))}, krok ${z.krok}` : esc(z.podsystem)}</span><span${z.priorytet === 'Wysoki' ? ' class="wysoki"' : ''}>${z.priorytet === 'Wysoki' ? 'pilne, ' : ''}${z.punkty} pkt</span></div>
     <button class="nazwa" data-otworz="${esc(z.id)}">${esc(z.nazwa)}</button><select class="${z.wykonawca ? '' : 'brak'}" data-wykonawca="${esc(z.id)}" aria-label="Wykonawca zadania ${esc(z.id)}">${opcje(osoby(z), z.wykonawca, 'Przydziel wykonawcę')}</select>${stany.join('')}</li>`;
 }
 function rysujTablice() {
@@ -112,10 +115,27 @@ function rysujBacklog() {
   const l = filtruj().filter(z => z.status !== 'Gotowe').sort((a, b) => { const x = w(a), y = w(b); return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'pl')) * sort.kier || a.kolejnosc - b.kolejnosc; });
   const wid = new Set(l.map(z => z.id)); wybrane = new Set([...wybrane].filter(i => wid.has(i)));
   $('widok').innerHTML = `<table><thead><tr><th><input type="checkbox" id="wszystkie" aria-label="Zaznacz wszystkie"${l.length && wybrane.size === l.length ? ' checked' : ''}></th>${KOLUMNY.map(([k, n]) => `<th class="${k === 'punkty' || k === 'kolejnosc' ? 'l' : ''}" aria-sort="${sort.pole === k ? (sort.kier > 0 ? 'ascending' : 'descending') : 'none'}"><button data-sort="${k}">${n}${sort.pole === k ? (sort.kier > 0 ? ' ↑' : ' ↓') : ''}</button></th>`).join('')}</tr></thead>
-    <tbody>${l.map(z => `<tr class="${wybrane.has(z.id) ? 'wybrane' : ''}"><td><input type="checkbox" data-wybierz="${esc(z.id)}" aria-label="Zaznacz ${esc(z.id)}"${wybrane.has(z.id) ? ' checked' : ''}></td><td>${esc(z.id)}</td><td><button class="link" data-otworz="${esc(z.id)}">${esc(z.nazwa)}</button><div class="cichy">${esc(z.podsystem)}</div></td>
+    <tbody>${l.map(z => `<tr class="${wybrane.has(z.id) ? 'wybrane' : ''}"><td><input type="checkbox" data-wybierz="${esc(z.id)}" aria-label="Zaznacz ${esc(z.id)}"${wybrane.has(z.id) ? ' checked' : ''}></td><td>${esc(z.id)}</td><td><button class="link" data-otworz="${esc(z.id)}">${esc(z.nazwa)}</button><div class="cichy">${z.kapitan ? `${esc(z.kapitan)}, krok ${z.krok}` : esc(z.podsystem)}</div></td>
       <td><select data-status-zadania="${esc(z.id)}" aria-label="Status ${esc(z.id)}">${opcje(STATUSY, z.status)}</select></td><td${z.priorytet === 'Wysoki' ? ' class="wysoki"' : ''}>${esc(z.priorytet)}</td><td><select data-wykonawca="${esc(z.id)}" aria-label="Wykonawca ${esc(z.id)}">${opcje(osoby(z), z.wykonawca, 'brak')}</select></td>
       <td>${esc(z.etap)}</td><td class="l">${z.punkty}</td><td class="l">${z.kolejnosc}</td><td>${czekaNa(z).join(', ')}</td></tr>`).join('') || '<tr><td colspan="10" class="pusto">Żadne zadanie nie spełnia warunków. Wyczyść filtry, aby zobaczyć cały backlog.</td></tr>'}</tbody></table>
     ${wybrane.size ? `<form id="zbiorcze"><b>Zaznaczono: ${wybrane.size}</b><select name="status" aria-label="Nowy status">${opcje(STATUSY, '', 'Status bez zmian')}</select><select name="wykonawca" aria-label="Nowy wykonawca">${opcje([['-', 'Usuń wykonawcę'], ...osoby()], '', 'Wykonawca bez zmian')}</select><select name="priorytet" aria-label="Nowy priorytet">${opcje(PRIORYTETY, '', 'Priorytet bez zmian')}</select><button class="glowny">Zastosuj</button><button type="button" id="odznacz">Odznacz</button></form>` : ''}`;
+}
+
+// Rozmowa z kapitanem: krok na teraz, dwa następne i cała droga w kolejności
+function rysujKapitanow() {
+  const role = kapitanowie();
+  if (!role.length) { $('widok').innerHTML = '<p class="pusto">Aby zobaczyć kapitanów, wdróż w arkuszu nową wersję skryptu: Rozszerzenia, Apps Script, Wdróż, Zarządzaj wdrożeniami, Edytuj, Nowa wersja.</p>'; return; }
+  const r = role.find(x => x.nazwa === kapitan) || role[0]; kapitan = r.nazwa;
+  const l = krokiKapitana(dane.zadania, r.nazwa), teraz = krokTeraz(l, czekaNa), dalej = teraz ? l.filter(z => z.krok > teraz.krok && !zrobione(z)).slice(0, 2) : [], n = l.filter(z => z.status === 'Gotowe').length;
+  const czeka = z => { const c = czekaNa(z); return c.length && z.status !== 'Gotowe' ? `<p class="czeka">Najpierw: ${c.map(p => { const x = zad(p); return `${esc(x.nazwa)} (${x.kapitan === r.nazwa ? `krok ${x.krok}` : esc(x.kapitan || p)})`; }).join('; ')}</p>` : ''; };
+  const czas = z => `około ${z.punkty * 4} godz. pracy` + (z.termin ? `, termin ${dataPl(z.termin, { day: 'numeric', month: 'long' })}` : '');
+  $('widok').innerHTML = `<div class="role">${role.map(x => { const k = krokiKapitana(dane.zadania, x.nazwa); return `<button data-kapitan="${esc(x.nazwa)}"${x.nazwa === r.nazwa ? ' aria-current="true"' : ''}><b>${esc(x.nazwa)}</b><span>${x.osoba ? esc(x.osoba) : 'szukamy osoby'}</span><span>${k.filter(z => z.status === 'Gotowe').length} z ${k.length}</span></button>`; }).join('')}</div>
+  <section class="kapitan"><div class="opisRoli"><div><h2>${esc(r.nazwa)}</h2><p>${esc(r.zakres)}</p></div><label>Osoba<select data-osoba-kapitana="${esc(r.nazwa)}">${opcje(osoby(r.osoba && { wykonawca: r.osoba }), r.osoba, 'jeszcze nieprzypisana')}</select></label></div>
+  ${teraz ? `<article class="teraz"><p class="nr">${n ? 'Krok na teraz' : 'Pierwszy krok'}: ${teraz.krok} z ${l.length}</p><h3>${esc(teraz.nazwa)}</h3>${czeka(teraz)}<p>${esc(teraz.opis)}</p>${teraz.kryterium ? `<p><b>Gotowe, gdy:</b> ${esc(teraz.kryterium)}</p>` : ''}
+    <p class="cichy">${esc(teraz.id)}, ${esc(teraz.status)}, ${czas(teraz)}${teraz.wykonawca ? `, wykonuje ${esc(teraz.wykonawca)}` : ''}</p><p class="linki">${teraz.zasoby.filter(z => /^https?:\/\//.test(z.url)).map(z => `<a href="${esc(z.url)}" target="_blank" rel="noopener noreferrer">${esc(z.nazwa)}</a>`).join('')}<button data-otworz="${esc(teraz.id)}">Otwórz zadanie</button></p></article>`
+    : `<article class="teraz"><h3>${l.length ? 'Wszystkie kroki są zrobione albo czekają na sprawdzenie' : 'Ta rola nie ma jeszcze zadań'}</h3></article>`}
+  ${dalej.length ? `<h3 class="dalejTytul">Potem</h3><div class="dalej">${dalej.map(z => `<article><p class="nr">Krok ${z.krok}</p><h3><button class="link" data-otworz="${esc(z.id)}">${esc(z.nazwa)}</button></h3>${czeka(z)}<p class="cichy">${czas(z)}</p></article>`).join('')}</div>` : ''}
+  <h3 class="dalejTytul">Cała droga</h3><ol class="droga">${l.map((z, i) => `${i && l[i - 1].etap === z.etap ? '' : `<li class="etap">${esc(z.etap)} ${esc(dane.etapy.find(e => e.id === z.etap)?.nazwa || '')}</li>`}<li class="${z.status === 'Gotowe' ? 'zrobiony' : z === teraz ? 'biezacy' : ''}"><span class="numer">${z.krok}</span><button class="link" data-otworz="${esc(z.id)}">${esc(z.nazwa)}</button><span class="cichy">${esc(z.status)}</span></li>`).join('')}</ol></section>`;
 }
 
 function rysujZespol() {
@@ -146,7 +166,7 @@ function otworzZadanie(id) {
   $('okno').innerHTML = `<form data-id="${esc(z.id)}" data-wersja="${esc(z.wersja || '')}"><div class="naglowek"><h2 id="oknoTytul">${id ? esc(z.id) + ' ' + esc(z.nazwa) : 'Nowe zadanie'}</h2><button type="button" data-zamknij>Zamknij</button></div><div class="tresc">
     ${c.length && z.status !== 'Gotowe' ? `<p>Czeka na: ${c.map(p => `${esc(p)} ${esc(zad(p).nazwa)}`).join('; ')}</p>` : ''}
     <label>Nazwa<input name="nazwa" required maxlength="200" value="${esc(z.nazwa)}"></label>
-    <div class="siatka"><label>Status<select name="status">${opcje(STATUSY, z.status)}</select></label><label>Wykonawca<select name="wykonawca">${opcje(osoby(z), z.wykonawca, 'brak')}</select></label><label>Termin<input name="termin" type="date" value="${esc(z.termin)}"></label><label>Priorytet<select name="priorytet">${opcje(PRIORYTETY, z.priorytet)}</select></label><label>Podsystem<select name="podsystem">${opcje(dane.podsystemy, z.podsystem)}</select></label><label>Etap<select name="etap">${opcje(dane.etapy.map(e => [e.id, e.id + ' ' + e.nazwa]), z.etap)}</select></label></div>
+    <div class="siatka"><label>Status<select name="status">${opcje(STATUSY, z.status)}</select></label><label>Wykonawca<select name="wykonawca">${opcje(osoby(z), z.wykonawca, 'brak')}</select></label>${kapitanowie().length ? `<label>Kapitan<select name="kapitan">${opcje(kapitanowie().map(k => k.nazwa), z.kapitan || '', id ? 'brak' : 'według podsystemu')}</select></label>` : ''}<label>Termin<input name="termin" type="date" value="${esc(z.termin)}"></label><label>Priorytet<select name="priorytet">${opcje(PRIORYTETY, z.priorytet)}</select></label><label>Podsystem<select name="podsystem">${opcje(dane.podsystemy, z.podsystem)}</select></label><label>Etap<select name="etap">${opcje(dane.etapy.map(e => [e.id, e.id + ' ' + e.nazwa]), z.etap)}</select></label></div>
     <label>Opis<textarea name="opis" rows="5" maxlength="2000">${esc(z.opis)}</textarea></label><label>Kryterium odbioru<textarea name="kryterium" maxlength="2000">${esc(z.kryterium)}</textarea></label>
     <div class="siatka"><label>Punkty<input name="punkty" type="number" min="0" max="100" step="0.5" value="${z.punkty}"></label><label>Kompetencje<input name="kompetencje" value="${esc(z.kompetencje)}"></label></div>
     <label>Poprzedniki<input name="poprzedniki" value="${esc(z.poprzedniki.join(', '))}" placeholder="np. OR-02, EL-04"></label>${nast.length ? `<p class="cichy">Na to zadanie czekają: ${nast.join(', ')}</p>` : ''}
@@ -158,6 +178,7 @@ function otworzZadanie(id) {
 }
 const polaFormularza = f => {
   const o = {}; for (const n of ['nazwa', 'status', 'wykonawca', 'termin', 'priorytet', 'podsystem', 'etap', 'opis', 'kryterium', 'kompetencje', 'uwagi']) o[n] = f.elements[n].value.trim();
+  if (f.elements.kapitan) o.kapitan = f.elements.kapitan.value;
   o.punkty = Number(f.elements.punkty.value); o.poprzedniki = f.elements.poprzedniki.value.toUpperCase().split(/[\s,;]+/).filter(Boolean);
   o.zasoby = [0, 1, 2].map(i => ({ nazwa: f.querySelector(`[data-zn="${i}"]`).value.trim(), url: f.querySelector(`[data-zu="${i}"]`).value.trim() })).filter(r => r.url); return o;
 };
@@ -189,21 +210,23 @@ function przenies(id, status, pola = {}) {
 }
 
 document.querySelectorAll('nav button').forEach(b => { b.onclick = () => { widok = b.dataset.widok; rysuj(); $('widok').scrollTop = 0; }; });
-for (const id of ['fPodsystem', 'fEtap', 'fOsoba', 'fGotowe']) $(id).addEventListener('change', rysuj);
+for (const id of ['fPodsystem', 'fEtap', 'fKapitan', 'fOsoba', 'fGotowe']) $(id).addEventListener('change', rysuj);
 $('szukaj').addEventListener('input', rysuj);
-$('wyczysc').onclick = () => { $('szukaj').value = ''; for (const id of ['fPodsystem', 'fEtap', 'fOsoba']) $(id).value = ''; $('fGotowe').checked = false; rysuj(); };
+$('wyczysc').onclick = () => { $('szukaj').value = ''; for (const id of ['fPodsystem', 'fEtap', 'fKapitan', 'fOsoba']) $(id).value = ''; $('fGotowe').checked = false; rysuj(); };
 $('odswiez').onclick = () => wykonaj({ akcja: 'dane' }, 'Wczytano aktualne dane');
 $('nowe').onclick = () => otworzZadanie('');
 
 $('widok').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.otworz) otworzZadanie(t.dataset.otworz);
+  else if (t.dataset.kapitan) { kapitan = t.dataset.kapitan; rysuj(); $('widok').scrollTop = 0; }
   else if (t.dataset.sort) { sort = { pole: t.dataset.sort, kier: sort.pole === t.dataset.sort ? -sort.kier : 1 }; rysuj(); }
   else if (t.id === 'odznacz') { wybrane.clear(); rysuj(); }
 });
 $('widok').addEventListener('change', e => {
   const t = e.target, d = t.dataset;
   if (d.wykonawca) { const z = zad(d.wykonawca); z.wykonawca = t.value; zmien([z.id], { wykonawca: t.value }, t.value ? `${z.id}: ${t.value}` : `${z.id}: usunięto wykonawcę`); }
+  else if (d.osobaKapitana) wykonaj({ akcja: 'kapitan', kapitan: d.osobaKapitana, osoba: t.value }, t.value ? `${d.osobaKapitana}: ${t.value}` : `${d.osobaKapitana}: usunięto osobę`);
   else if (d.statusZadania) przenies(d.statusZadania, t.value);
   else if (d.wybierz) { t.checked ? wybrane.add(d.wybierz) : wybrane.delete(d.wybierz); rysuj(); }
   else if (t.id === 'wszystkie') { wybrane = t.checked ? new Set([...document.querySelectorAll('[data-wybierz]')].map(x => x.dataset.wybierz)) : new Set(); rysuj(); }

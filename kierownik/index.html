@@ -8,13 +8,13 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'">
 <link rel="icon" href="../grafika/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../css/fonty.css?v=ced9276f">
-<link rel="stylesheet" href="../css/kierownik.css?v=ced9276f">
+<link rel="stylesheet" href="../css/fonty.css?v=d631e91a">
+<link rel="stylesheet" href="../css/kierownik.css?v=d631e91a">
 </head>
 <body>
 <section id="logowanie" hidden>
   <form id="formLogowania">
-    <img src="../grafika/logo.svg?v=ced9276f" alt="ExpANSe">
+    <img src="../grafika/logo.svg?v=d631e91a" alt="ExpANSe">
     <h1>Zarządzanie zadaniami</h1>
     <label id="poleAdres">Adres aplikacji Apps Script<input name="adres" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
     <label>Klucz dostępu<input name="klucz" type="password" required autocomplete="current-password"></label>
@@ -27,9 +27,9 @@
 
 <div id="panel" hidden>
   <header>
-    <img src="../grafika/logo_ciemne_tlo.svg?v=ced9276f" alt="ExpANSe">
+    <img src="../grafika/logo_ciemne_tlo.svg?v=d631e91a" alt="ExpANSe">
     <nav aria-label="Widoki">
-      <button data-widok="tablica">Tablica</button><button data-widok="backlog">Backlog</button><button data-widok="zespol">Zespół</button><button data-widok="ustawienia">Ustawienia</button>
+      <button data-widok="kapitanowie">Kapitanowie</button><button data-widok="tablica">Tablica</button><button data-widok="backlog">Backlog</button><button data-widok="zespol">Zespół</button><button data-widok="ustawienia">Ustawienia</button>
     </nav>
     <div id="podsumowanie"></div>
     <a href="../" target="_blank" rel="noopener">Dashboard publiczny</a>
@@ -39,6 +39,7 @@
     <input id="szukaj" type="search" placeholder="Szukaj zadania" aria-label="Szukaj zadania">
     <select id="fPodsystem" aria-label="Podsystem"></select>
     <select id="fEtap" aria-label="Etap"></select>
+    <select id="fKapitan" aria-label="Kapitan"></select>
     <select id="fOsoba" aria-label="Wykonawca"></select>
     <label class="wiersz"><input id="fGotowe" type="checkbox"> Tylko możliwe do rozpoczęcia</label>
     <button id="wyczysc" hidden>Wyczyść filtry</button>
@@ -51,6 +52,6 @@
 
 <dialog id="okno" aria-labelledby="oknoTytul"></dialog>
 <div id="powiadomienia" role="status" aria-live="polite"></div>
-<script type="module" src="../js/kierownik.js?v=ced9276f"></script>
+<script type="module" src="../js/kierownik.js?v=d631e91a"></script>
 </body>
 </html>

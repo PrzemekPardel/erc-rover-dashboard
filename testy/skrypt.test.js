@@ -1,12 +1,13 @@
 // Uruchomienie: node --test testy/
 const test = require('node:test'), assert = require('node:assert'), utworz = require('./atrapa.js');
 
-const NAGL = ['ID', 'Zadanie', 'Status', 'Priorytet', 'Wykonawca', 'Termin', 'Podsystem', 'Etap', 'Punkty', 'Poprzedniki', 'Czeka na', 'Opis', 'Kryterium odbioru', 'Kompetencje', 'Zasób 1', 'Zasób 2', 'Zasób 3', 'Rozpoczęto', 'Zakończono', 'Kolejność', 'Uwagi'];
-const wiersz = (id, nazwa, status, punkty, poprz, kol) => [id, nazwa, status, 'Średni', '', '', 'Kadłub', 'E1', punkty, poprz, '', 'opis poufny', 'kryterium', 'CAD', '=HYPERLINK("https://example.org/a";"Rysunek")', '', '', '', '', kol, ''];
+const NAGL = ['ID', 'Zadanie', 'Status', 'Priorytet', 'Wykonawca', 'Termin', 'Podsystem', 'Etap', 'Punkty', 'Poprzedniki', 'Czeka na', 'Opis', 'Kryterium odbioru', 'Kompetencje', 'Zasób 1', 'Zasób 2', 'Zasób 3', 'Rozpoczęto', 'Zakończono', 'Kolejność', 'Uwagi', 'Kapitan', 'Krok'];
+const wiersz = (id, nazwa, status, punkty, poprz, kol) => [id, nazwa, status, 'Średni', '', '', 'Kadłub', 'E1', punkty, poprz, '', 'opis poufny', 'kryterium', 'CAD', '=HYPERLINK("https://example.org/a";"Rysunek")', '', '', '', '', kol, '', 'Kapitan Kuźni', kol / 10];
 const nowy = () => {
   const s = utworz({
     'Zadania': [NAGL, wiersz('KD-01', 'Pierwsze', 'Do zrobienia', 3, '', 10), wiersz('KD-02', 'Drugie', 'Backlog', 5, 'KD-01', 20), wiersz('KD-03', 'Trzecie', 'Backlog', 2, 'KD-02', 30)],
     'Zespół': [['Imię i nazwisko', 'Rola', 'Kompetencje'], ['Osoba Testowa', 'mechanika', 'CAD']],
+    'Kapitanowie': [['Kapitan', 'Osoba', 'Zakres'], ['Kapitan Kuźni', '', 'mechanika'], ['Kapitan Skrzydeł', '', 'dron']],
     'Etapy': [['Etap', 'Nazwa', 'Planowany termin'], ['E1', 'Projekt', '']],
     'Ustawienia': [['Ustawienie', 'Wartość', 'Podsystemy', 'Skrót'], ['Limit: W toku', 12, 'Wszystkie', ''], ['Limit: Do sprawdzenia', 6, 'Kadłub', 'KD'], ['Limit na osobę', 2, 'Dron', 'DR'], ['Data zawodów', '', '', ''], ['Komunikat na dashboard', '', '', ''], ['', '', 'Próby', 'PR']],
     'Dziennik': [['Czas', 'Kto', 'ID', 'Pole', 'Było', 'Jest']],
@@ -61,4 +62,15 @@ test('podsystemy i skróty pochodzą z karty Ustawienia', () => {
 test('ręczna zmiana statusu w arkuszu', () => {
   const s = nowy(); s.karty['Zadania'][1][2] = 'W toku'; s.srodowisko.onEdit({ range: s.listy['Zadania'].getRange(2, 3), oldValue: 'Do zrobienia' });
   assert.ok(s.karty['Zadania'][1][17] instanceof Date); assert.equal(s.karty['Dziennik'][1][3], 'Status');
+});
+test('kapitan zadania i przypięcie osoby do roli', () => {
+  const s = nowy(); let d = s.post({ klucz: s.k, akcja: 'dodaj', pola: { nazwa: 'Czwarte', podsystem: 'Kadłub', etap: 'E1' } });
+  assert.equal(s.zad(d, d.nowe).kapitan, 'Kapitan Kuźni'); assert.equal(s.zad(d, 'KD-02').krok, 2);
+  d = s.zmien(['KD-01'], { kapitan: 'Kapitan Skrzydeł' }); assert.equal(s.zad(d, 'KD-01').kapitan, 'Kapitan Skrzydeł'); assert.equal(s.zmien(['KD-01'], { kapitan: 'Bosman' }).ok, false);
+  const przypnij = (kapitan, osoba) => s.post({ klucz: s.k, akcja: 'kapitan', kapitan, osoba });
+  assert.equal(przypnij('Kapitan Kuźni', 'Osoba Testowa').kapitanowie[0].osoba, 'Osoba Testowa'); assert.equal(przypnij('Kapitan Kuźni', 'Nieznana').ok, false); assert.equal(przypnij('Bosman', '').ok, false);
+  assert.ok(!JSON.stringify(s.get()).includes('Osoba Testowa')); assert.equal(przypnij('Kapitan Kuźni', '').kapitanowie[0].osoba, '');
+});
+test('zmiana numeru kroku nie wywołuje konfliktu', () => {
+  const s = nowy(), w = s.zad(s.post({ klucz: s.k, akcja: 'dane' }), 'KD-01').wersja; s.karty['Zadania'][1][22] = 9; assert.ok(s.zmien(['KD-01'], { punkty: 4 }, w).ok);
 });

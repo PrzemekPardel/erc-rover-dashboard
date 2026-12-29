@@ -55,3 +55,13 @@ export function stanPaczek(zadania) {
     return { litera, stan: e['montaż'] === 'Gotowe' ? 'zlozona' : trwa || (zaczeta && !pelna) ? 'trwa' : pelna ? 'pelna' : 'czeka' };
   });
 }
+
+/** Zadania kapitana ułożone według numeru kroku. */
+export const krokiKapitana = (zadania, kapitan) => zadania.filter(z => z.kapitan === kapitan).sort((a, b) => a.krok - b.krok);
+export const zrobione = z => z.status === 'Gotowe' || z.status === 'Do sprawdzenia';
+
+/** Krok na teraz: pierwszy niewykonany, który na nic nie czeka. Gdy czekają wszystkie, pierwszy niewykonany. */
+export function krokTeraz(kroki, czekaNa) {
+  const otwarte = kroki.filter(z => !zrobione(z));
+  return otwarte.find(z => !czekaNa(z).length) || otwarte[0] || null;
+}
